@@ -1,0 +1,33 @@
+---
+interface Props {
+    href?: string;
+    showIcon?: boolean;
+    class?: string;
+}
+
+const { href = "#home", showIcon = true, class: className = "" } = Astro.props;
+---
+
+<a href={href} class:list={["inline-flex items-center gap-3 group", className]}>
+    {showIcon && (
+        <img
+            src="/Katirstecu.avif"
+            alt="Katirrxml logo"
+            class="w-8 h-8 rounded-full in-data-[surface=dark]:invert transition-all duration-300"
+        />
+    )}
+
+    <span
+        class="text-lg font-semibold tracking-tight transition-colors duration-300
+           text-slate-900 in-data-[surface=dark]:text-slate-200"
+    >
+        Katirr
+        <span
+            class="bg-clip-text text-transparent bg-linear-to-r
+             from-azure-600 to-azure-400
+             in-data-[surface=dark]:from-azure-400 in-data-[surface=dark]:to-azure-200"
+        >
+            xml.
+        </span>
+    </span>
+</a>

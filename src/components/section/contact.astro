@@ -1,6 +1,9 @@
 ---
 import { Send, CheckCircle2, Copy, Check, Clock, MapPin } from "@lucide/astro";
-const contact_email = "hello@katirrxml.dev";
+import { Icon } from "astro-icon/components";
+import { socialMedia } from "../../constants/social.ts";
+
+const contact_email = "setsuprojectonly@gmail.com";
 ---
 
 <section
@@ -12,10 +15,10 @@ const contact_email = "hello@katirrxml.dev";
     <div class="flex flex-col md:flex-row md:items-center justify-center gap-4 mb-18">
         <div>
             <h2 class="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-snow-100 mt-2">
-                Projects{" "}
+                Let's{" "}
                 <span class="font-britney bg-clip-text text-transparent bg-linear-to-r from-azure-500 via-azure-300 to-azure-500">
                     {" "}
-                    Section{" "}
+                    Connect{" "}
                 </span>
             </h2>
         </div>
@@ -39,12 +42,12 @@ const contact_email = "hello@katirrxml.dev";
 
     <!-- Foreground Split Card (bg-snow-pure) -->
     <div class="relative z-10 mx-auto max-w-5xl px-6">
-        <div class="grid grid-cols-1 overflow-hidden rounded-3xl border border-white/20 bg-snow-pure text-void-900 shadow-[0_30px_80px_rgba(0,0,0,0.65)] lg:grid-cols-12">
-            <!-- Sisi Kiri: Visual Image Panel -->
-            <div class="p-3 lg:col-span-5">
-                <div class="relative h-full min-h-[280px] w-full overflow-hidden rounded-2xl bg-void-950">
+        <div class="concentric-parent [--inner-r:1rem] [--pad:0.75rem] grid grid-cols-1 lg:grid-cols-12 bg-snow-pure border border-white/20 shadow-[0_30px_80px_rgba(0,0,0,0.65)] overflow-hidden">
+            <!-- KOLOM KIRI: Panel Gambar (Otomatis rounded-[16px]) -->
+            <div class="lg:col-span-5">
+                <div class="concentric-child relative h-full min-h-[320px] w-full overflow-hidden bg-void-950">
                     <img
-                        src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80"
+                        src="/Moon-3.avif"
                         alt="Minimalist dark orbital horizon"
                         loading="lazy"
                         class="h-full w-full object-cover object-center opacity-85"
@@ -55,11 +58,13 @@ const contact_email = "hello@katirrxml.dev";
                     ></div>
 
                     <div class="relative z-10 flex h-full flex-col justify-between p-5 text-snow-pure sm:p-6">
+                        <!-- Badge Atas -->
                         <div class="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-void-950/70 px-3 py-1 text-[11px] font-medium backdrop-blur-md">
                             <span class="h-1.5 w-1.5 rounded-full bg-azure-400"></span>
                             <span>Available for Projects</span>
                         </div>
 
+                        <!-- Konten Bawah di Dalam Gambar -->
                         <div class="space-y-4">
                             <div class="space-y-1.5 text-xs text-snow-100/80">
                                 <div class="flex items-center gap-2">
@@ -74,7 +79,8 @@ const contact_email = "hello@katirrxml.dev";
                                 </div>
                             </div>
 
-                            <div class="flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-void-950/75 px-3.5 py-2.5 backdrop-blur-md">
+                            <!-- Kotak Email + Tombol Copy -->
+                            <div class="concentric-parent [--inner-r:0.5rem] [--pad:0.5rem] pl-3.5 flex items-center justify-between gap-2 border border-white/15 bg-void-950/75 backdrop-blur-md">
                                 <span class="truncate font-mono text-xs text-snow-100">
                                     {contact_email}
                                 </span>
@@ -83,12 +89,39 @@ const contact_email = "hello@katirrxml.dev";
                                     id="copy_email_btn"
                                     data-email={contact_email}
                                     aria-label="Copy email address"
-                                    class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1.5 text-[11px] font-medium text-snow-pure transition-colors hover:bg-azure-600 cursor-pointer"
+                                    class="concentric-child inline-flex shrink-0 items-center gap-1.5 bg-white/10 px-2.5 py-1.5 text-[11px] font-medium text-snow-pure transition-colors hover:bg-azure-600 cursor-pointer"
                                 >
                                     <Copy class="copy_icon h-3.5 w-3.5" />
                                     <Check class="check_icon hidden h-3.5 w-3.5" />
                                     <span class="copy_label">Copy</span>
                                 </button>
+                            </div>
+
+                            <!-- DERETAN ICON SOCIAL MEDIA (Pojok Kiri Bawah) -->
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                {socialMedia.map((item) => (
+                                    <a
+                                        href={item.href}
+                                        target={
+                                            item.href.startsWith("http")
+                                                ? "_blank"
+                                                : undefined
+                                        }
+                                        rel={
+                                            item.href.startsWith("http")
+                                                ? "noopener noreferrer"
+                                                : undefined
+                                        }
+                                        aria-label={`${item.label} (${item.value})`}
+                                        title={`${item.label}: ${item.value}`}
+                                        class="w-9 h-9 rounded-xl border border-white/15 bg-void-950/75 hover:bg-azure-500 hover:border-azure-400 text-snow-100 hover:text-white flex items-center justify-center backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5"
+                                    >
+                                        <Icon
+                                            name={item.icon}
+                                            class="w-4 h-4"
+                                        />
+                                    </a>
+                                ))}
                             </div>
                         </div>
                     </div>
@@ -187,18 +220,12 @@ const contact_email = "hello@katirrxml.dev";
 </section>
 
 <script>
-    const ascii_hover = { r: 0, g: 81, b: 177 };
-
     const ocean_config = {
         ramp: " .:-=+*#%@",
         cell_w: 10,
         cell_h: 12,
-        hover_radius: 155,
-        glow_decay: 0.04,
-        glow_rise: 0.28,
         base_alpha_min: 0.18,
         base_alpha_max: 0.56,
-        hover_alpha_max: 1.0,
         speed: 0.0011,
     };
 
@@ -225,10 +252,6 @@ const contact_email = "hello@katirrxml.dev";
         let height = 1;
         let cols = 0;
         let rows = 0;
-        let glow_grid = new Float32Array(0);
-        let pointer_x = -9999;
-        let pointer_y = -9999;
-        let pointer_active = false;
         let raf_id = 0;
         let disposed = false;
 
@@ -244,28 +267,11 @@ const contact_email = "hello@katirrxml.dev";
 
             cols = Math.ceil(width / ocean_config.cell_w) + 1;
             rows = Math.ceil(height / ocean_config.cell_h) + 1;
-            glow_grid = new Float32Array(cols * rows);
-        };
-
-        const handlePointerMove = (e: PointerEvent) => {
-            const rect = section.getBoundingClientRect();
-            pointer_x = e.clientX - rect.left;
-            pointer_y = e.clientY - rect.top;
-            pointer_active = true;
-        };
-
-        const handlePointerLeave = () => {
-            pointer_active = false;
         };
 
         resizeCanvas();
-        section.addEventListener("pointermove", handlePointerMove, {
-            passive: true,
-        });
-        section.addEventListener("pointerleave", handlePointerLeave);
         window.addEventListener("resize", resizeCanvas, { passive: true });
 
-        const radius_sq = ocean_config.hover_radius * ocean_config.hover_radius;
         const ramp_len = ocean_config.ramp.length;
 
         const drawFrame = (now_ms: number) => {
@@ -284,7 +290,6 @@ const contact_email = "hello@katirrxml.dev";
 
                 for (let c = 0; c < cols; c++) {
                     const x = c * ocean_config.cell_w;
-                    const idx = r * cols + c;
 
                     const wave_a = Math.sin(
                         x * 0.012 + t * 1.45 + y_norm * 2.1,
@@ -308,31 +313,6 @@ const contact_email = "hello@katirrxml.dev";
                         Math.min(1, (height_val * 0.5 + 0.5) * crest_envelope),
                     );
 
-                    let target_glow = 0;
-                    if (pointer_active) {
-                        const dx = x - pointer_x;
-                        const dy = y - pointer_y;
-                        const d2 = dx * dx + dy * dy;
-                        if (d2 < radius_sq) {
-                            const falloff =
-                                1 - Math.sqrt(d2) / ocean_config.hover_radius;
-                            target_glow =
-                                falloff * falloff * (0.55 + 0.45 * height_val);
-                        }
-                    }
-
-                    const cur_glow = glow_grid[idx];
-                    if (target_glow > cur_glow) {
-                        glow_grid[idx] =
-                            cur_glow +
-                            (target_glow - cur_glow) * ocean_config.glow_rise;
-                    } else {
-                        glow_grid[idx] = Math.max(
-                            0,
-                            cur_glow - ocean_config.glow_decay,
-                        );
-                    }
-
                     const ramp_idx = Math.min(
                         ramp_len - 1,
                         Math.floor(height_val * ramp_len),
@@ -340,26 +320,12 @@ const contact_email = "hello@katirrxml.dev";
                     const glyph = ocean_config.ramp[ramp_idx];
                     if (glyph === " ") continue;
 
-                    const glow = glow_grid[idx];
-                    if (glow > 0.015) {
-                        const alpha = Math.min(
-                            ocean_config.hover_alpha_max,
-                            glow * ocean_config.hover_alpha_max,
-                        );
-                        // Sedikit lift ke azure-400 saat puncak glow agar tidak tenggelam di hitam
-                        const r_col = Math.round(ascii_hover.r + 54 * glow);
-                        const g_col = Math.round(ascii_hover.g + 92 * glow);
-                        const b_col = Math.round(ascii_hover.b + 69 * glow);
-                        ctx.fillStyle = `rgba(${r_col}, ${g_col}, ${b_col}, ${alpha.toFixed(3)})`;
-                    } else {
-                        const base_alpha =
-                            ocean_config.base_alpha_min +
-                            height_val *
-                                (ocean_config.base_alpha_max -
-                                    ocean_config.base_alpha_min);
-                        ctx.fillStyle = `rgba(148, 163, 184, ${base_alpha.toFixed(3)})`;
-                    }
-
+                    const base_alpha =
+                        ocean_config.base_alpha_min +
+                        height_val *
+                            (ocean_config.base_alpha_max -
+                                ocean_config.base_alpha_min);
+                    ctx.fillStyle = `rgba(148, 163, 184, ${base_alpha.toFixed(3)})`;
                     ctx.fillText(glyph, x, y);
                 }
             }
@@ -412,8 +378,6 @@ const contact_email = "hello@katirrxml.dev";
             cleanup: () => {
                 disposed = true;
                 if (raf_id) cancelAnimationFrame(raf_id);
-                section.removeEventListener("pointermove", handlePointerMove);
-                section.removeEventListener("pointerleave", handlePointerLeave);
                 window.removeEventListener("resize", resizeCanvas);
                 copy_btn?.removeEventListener("click", handleCopyEmail);
                 form?.removeEventListener("submit", handleSubmit);

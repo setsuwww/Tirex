@@ -32,7 +32,6 @@ import { projects } from "../../constants/project";
                         data-accordion-panel
                         data-active={is_first ? "true" : "false"}
                         data-azure={is_azure ? "true" : "false"}
-                        style="--mx: 50%; --my: 50%; --ascii-radius: 185px;"
                         class:list={[
                             "project-panel group relative rounded-3xl border overflow-hidden cursor-pointer select-none",
                             "transition-[flex,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
@@ -232,11 +231,9 @@ import { projects } from "../../constants/project";
     const ascii_chars = "!@#$%&10";
 
     const ascii_config = {
-        hover_radius: 35, // Ukuran lingkaran warna ASCII saat hover (px)
-        ascii_interval_ms: 420, // Makin besar = makin lambat perubahannya
-        ascii_mutate_ratio: 0.08, // Persentase sel yang berubah per tick (0.08 = 8%, kalem)
-        lerp_factor: 0.14, // Kehalusan delay radius kursor (0.08 lambat - 0.25 responsif)
-        base_opacity: 0.18, // Seberapa menyatu ASCII dasar ke background
+        ascii_interval_ms: 420,
+        ascii_mutate_ratio: 0.08,
+        base_opacity: 0.18,
     };
 
     let ascii_timer_id = 0;
@@ -291,10 +288,6 @@ import { projects } from "../../constants/project";
         if (!panels.length) return;
 
         const panel_matrices = panels.map((panel, index) => {
-            panel.style.setProperty(
-                "--ascii-radius",
-                `${ascii_config.hover_radius}px`,
-            );
             panel
                 .querySelectorAll<HTMLElement>(".ascii-layer")
                 .forEach((layer) => {
@@ -376,41 +369,7 @@ import { projects } from "../../constants/project";
         };
 
         panels.forEach((panel) => {
-            const rect_init = panel.getBoundingClientRect();
-            let target_x = rect_init.width * 0.5;
-            let target_y = rect_init.height * 0.5;
-            let cur_x = target_x;
-            let cur_y = target_y;
-            let raf_id = 0;
-
-            const stepRadiusLerp = () => {
-                cur_x += (target_x - cur_x) * ascii_config.lerp_factor;
-                cur_y += (target_y - cur_y) * ascii_config.lerp_factor;
-                panel.style.setProperty("--mx", `${cur_x.toFixed(1)}px`);
-                panel.style.setProperty("--my", `${cur_y.toFixed(1)}px`);
-
-                if (
-                    Math.abs(target_x - cur_x) > 0.5 ||
-                    Math.abs(target_y - cur_y) > 0.5
-                ) {
-                    raf_id = requestAnimationFrame(stepRadiusLerp);
-                } else {
-                    raf_id = 0;
-                }
-            };
-
-            panel.addEventListener("mousemove", (e) => {
-                const rect = panel.getBoundingClientRect();
-                target_x = e.clientX - rect.left;
-                target_y = e.clientY - rect.top;
-                if (!raf_id) raf_id = requestAnimationFrame(stepRadiusLerp);
-            });
-
             panel.addEventListener("mouseenter", () => {
-                panel.style.setProperty(
-                    "--ascii-radius",
-                    `${ascii_config.hover_radius}px`,
-                );
                 if (window.innerWidth >= 1024) activatePanel(panel);
             });
 

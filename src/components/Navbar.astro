@@ -1,6 +1,7 @@
 ---
 import Menu from "../assets/Menu.astro";
 import { navLinks } from "../constants/navigation";
+import Katirxml from "./ui/katirxml.astro";
 ---
 
 <header class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none">
@@ -11,21 +12,7 @@ import { navLinks } from "../constants/navigation";
            data-[surface=light]:bg-white/75 data-[surface=light]:border-slate-200/80
            data-[surface=dark]:bg-zinc-900/65 data-[surface=dark]:border-white/15 data-[surface=dark]:shadow-lg"
     >
-        <!-- Brand Logo -->
-        <a href="#home" class="flex items-center gap-3">
-            <img
-                src="/Katirstecu.png"
-                alt="logo-brand"
-                class="w-8 h-8 rounded-full group-data-[surface=dark]:invert transition-all duration-300"
-            />
-            <span
-                class="text-lg font-medium tracking-tight transition-colors duration-300
-               in-data-[surface=light]:text-slate-900
-               in-data-[surface=dark]:text-slate-200"
-            >
-                Katirrxml.
-            </span>
-        </a>
+        <Katirxml />
 
         <!-- Navigation Links + Gliding Azure Dots -->
         <ul

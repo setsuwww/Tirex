@@ -1,4 +1,4 @@
-export const moonBgUrl = "/Moon-2.jpeg";
+export const moonBgUrl = "/Moon-2.avif";
 
 export const experiences = [
     {

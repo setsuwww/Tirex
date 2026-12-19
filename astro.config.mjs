@@ -1,20 +1,25 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from "@tailwindcss/vite";
-
 import sitemap from '@astrojs/sitemap';
+import icon from 'astro-icon';
 
-// https://astro.build/config
 export default defineConfig({
   vite: {
-      plugins: [tailwindcss()],
+    plugins: [tailwindcss()],
   },
-
   devToolbar: {
-    enabled: false // Matikan total
+    enabled: false
   },
-
-  site: 'https://tirexxx.vercel.app',
+  site: 'https://vercel.app',
   trailingSlash: 'never',
-  integrations: [sitemap()]
-})
+  integrations: [
+    sitemap(),
+    icon({
+      include: {
+        "simple-icons": ["github", "instagram", "threads", "tiktok"],
+        "lucide": ["mail", "phone"],
+      },
+    }),
+  ],
+});

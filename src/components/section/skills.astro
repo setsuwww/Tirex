@@ -156,7 +156,6 @@ const categories = ["All Skills", "Frontend", "Backend", "Database", "Tools"];
         let currentList: SkillItem[] = [...allSkills];
         let autoPlayTimer: number | undefined;
 
-        // Update konten Showroom Hitam dengan animasi masuk dari kanan -> kiri
         function updateShowroom(skill: SkillItem, animate = true) {
             if (!showroomIcon || !showroomName || !showroomCat) return;
 
@@ -194,20 +193,17 @@ const categories = ["All Skills", "Frontend", "Backend", "Database", "Tools"];
             });
         }
 
-        // Render antrean 2 baris mengikuti pola kolom zig-zag (kanan ke kiri sesuai diagram ke-2)
         function renderQueue(animateEntrance = true) {
             if (!gridEl) return;
             gridEl.innerHTML = "";
 
             if (currentList.length === 0) return;
 
-            // Index 0 selalu masuk ke Showroom Hitam; sisanya (index 1..N) masuk ke antrean kanan
             const activeSkill = currentList[0];
             const queueSkills = currentList.slice(1);
 
             updateShowroom(activeSkill, animateEntrance);
 
-            // Atur penempatan grid agar membentuk pola zig-zag seperti nomor 12 -> 1
             queueSkills.forEach((skill, idx) => {
                 const card = document.createElement("button");
                 card.type = "button";
@@ -215,7 +211,6 @@ const categories = ["All Skills", "Frontend", "Backend", "Database", "Tools"];
                 card.className =
                     "skill-tile group relative w-[118px] h-[118px] sm:w-[126px] sm:h-[126px] rounded-2xl bg-white hover:bg-surface/60 border border-subtle hover:border-azure-400 flex flex-col items-center justify-center p-5 transition-colors duration-200 cursor-pointer shadow-2xs";
 
-                // Kolom pertama (idx === 0) ditaruh di baris 1 saja agar ruang bawahnya kosong seperti gambar referensi
                 if (idx === 0 && queueSkills.length >= 4) {
                     card.style.gridColumn = "1";
                     card.style.gridRow = "1";
@@ -233,7 +228,6 @@ const categories = ["All Skills", "Frontend", "Backend", "Database", "Tools"];
           </span>
         `;
 
-                // Klik kartu mana pun untuk langsung memindahkannya ke Showroom Hitam
                 card.addEventListener("click", () => {
                     const targetIndex = currentList.findIndex(
                         (s) => s.id === skill.id,
@@ -252,7 +246,6 @@ const categories = ["All Skills", "Frontend", "Backend", "Database", "Tools"];
                 gridEl.appendChild(card);
             });
 
-            // Animasi icon datang mengalir dari kanan ke kiri
             if (animateEntrance) {
                 gsap.fromTo(
                     ".skill-tile",
@@ -269,7 +262,6 @@ const categories = ["All Skills", "Frontend", "Backend", "Database", "Tools"];
             }
         }
 
-        // Geser antrean 1 langkah dari kanan ke kiri (index 1 maju ke Showroom, index 0 pindah ke paling kanan belakang)
         function stepNext() {
             if (currentList.length <= 1) return;
             const [first, ...rest] = currentList;
@@ -282,7 +274,6 @@ const categories = ["All Skills", "Frontend", "Backend", "Database", "Tools"];
             autoPlayTimer = window.setInterval(stepNext, 3500);
         }
 
-        // Event tombol Filter Kategori
         filterBtns.forEach((btn) => {
             btn.addEventListener("click", () => {
                 const selected =
@@ -290,7 +281,6 @@ const categories = ["All Skills", "Frontend", "Backend", "Database", "Tools"];
                 if (selected === activeCategory) return;
                 activeCategory = selected;
 
-                // Update styling tombol aktif
                 filterBtns.forEach((b) => {
                     const isMatch =
                         b.getAttribute("data-category") === activeCategory;
@@ -316,14 +306,12 @@ const categories = ["All Skills", "Frontend", "Backend", "Database", "Tools"];
             resetAutoPlay();
         });
 
-        // Pause autoplay saat user mengarahkan kursor ke area skills
         const sectionEl = document.getElementById("skills");
         sectionEl?.addEventListener("mouseenter", () => {
             if (autoPlayTimer) window.clearInterval(autoPlayTimer);
         });
         sectionEl?.addEventListener("mouseleave", resetAutoPlay);
 
-        // Render pertama kali, lalu jalankan autoplay halus
         renderQueue(true);
         resetAutoPlay();
     }

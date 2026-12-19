@@ -1,14 +1,32 @@
 ---
 import { navLinks } from "../constants/navigation";
+import Katirxml from "./ui/katirxml.astro";
 
 const socialMedia = [
-    { label: "IG", value: "kattiirrxml", href: "https://instagram.com" },
-    { label: "Thread", value: "kattiirrxml", href: "https://threads.net" },
-    { label: "TikTok", value: "katirr2sniperr", href: "https://tiktok.com" },
+    {
+        label: "Github",
+        value: "kattiirrxml",
+        href: "https://www.github.com/setsuwww",
+    },
+    {
+        label: "IG",
+        value: "kattiirrxml",
+        href: "https://www.instagram.com/kattiirrxml",
+    },
+    {
+        label: "Thread",
+        value: "kattiirrxml",
+        href: "https://www.threads.com/@kattiirrxml",
+    },
+    {
+        label: "TikTok",
+        value: "katirr2sniperr",
+        href: "https://www.tiktok.com/@katirrxml",
+    },
     {
         label: "Email",
-        value: "setsumsc@gmail.com",
-        href: "mailto:setsumsc@gmail.com",
+        value: "setsuprojectonly@gmail.com",
+        href: "mailto:setsuprojectonly@gmail.com",
     },
     { label: "Phone", value: "0814-0177-9390", href: "tel:+6281401779390" },
 ];
@@ -19,24 +37,11 @@ const socialMedia = [
     class="w-full bg-snow-pure text-void-900 py-10 md:py-12 border-t border-snow-200/80"
 >
     <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
             <!-- KOLOM 1 (Kiri) -->
             <div class="md:col-span-5 flex items-start gap-4">
-                <a href="#home" class="shrink-0 mt-0.5 group">
-                    <img
-                        src="/Katirstecu.png"
-                        alt="Katirrxml logo"
-                        class="w-10 h-10 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                </a>
-
                 <div>
-                    <a
-                        href="#home"
-                        class="text-xl font-medium tracking-tight text-void-900 hover:text-azure-500 transition-colors"
-                    >
-                        Katirrxml.
-                    </a>
+                    <Katirxml showIcon={false} />
 
                     <p class="mt-1.5 text-sm text-charcoal-500 leading-relaxed max-w-[230px]">
                         Fullstack developer and Software engineer wanna be
@@ -48,7 +53,7 @@ const socialMedia = [
 
             <!-- KOLOM 2 (Tengah): Links -->
             <div class="md:col-span-3">
-                <h3 class="text-sm font-medium text-void-900 mb-2.5">Links</h3>
+                <h3 class="text-md font-medium text-void-900 mb-2.5">Links</h3>
                 <ul class="space-y-1.5">
                     {navLinks.map((link) => (
                         <li>
@@ -65,7 +70,7 @@ const socialMedia = [
 
             <!-- KOLOM 3 (Kanan): Social Media -->
             <div class="md:col-span-4">
-                <h3 class="text-sm font-medium text-void-900 mb-2.5">
+                <h3 class="text-md font-medium text-void-900 mb-2.5">
                     Social Media
                 </h3>
                 <ul class="space-y-1.5">
