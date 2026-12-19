@@ -1,0 +1,23 @@
+---
+const {
+    judul,
+    deskripsi,
+    gambar = "/og-cover.jpg",
+    tutupIndex = false,
+} = Astro.props;
+const urlAsli = new URL(Astro.url.pathname, Astro.site).toString();
+const gambarAsli = new URL(gambar, Astro.site).toString();
+---
+
+<title>{judul}</title>
+<meta name="description" content={deskripsi} />
+<meta
+    name="robots"
+    content={tutupIndex ? "noindex, nofollow" : "index, follow"}
+/>
+<link rel="canonical" href={urlAsli} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta property="og:title" content={judul} />
+<meta property="og:description" content={deskripsi} />
+<meta property="og:url" content={urlAsli} />
+<meta property="og:image" content={gambarAsli} />

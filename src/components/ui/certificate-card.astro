@@ -1,0 +1,67 @@
+---
+import { Medal, Clock } from "@lucide/astro";
+
+interface Props {
+    id?: string;
+    title: string;
+    issuer: string;
+    period: string;
+    description: string;
+}
+
+const { id, title, issuer, period, description } = Astro.props;
+const isComingSoon = id === "cert-0";
+---
+
+{isComingSoon ? (
+    <article class="cert-card snap-end shrink-0 w-82.5 sm:w-97.5 md:w-107.5 rounded-2xl bg-[#111317] border border-dashed border-white/20 text-white p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-14 h-14 rounded-full bg-white/10 text-azure-50 shrink-0 flex items-center justify-center">
+                    <Clock class="w-6 h-6 stroke-[1.75]" />
+                </div>
+
+                <div class="min-w-0">
+                    <h3 class="text-base sm:text-lg font-medium text-slate-200 leading-snug">
+                        {title || "Next Certification"}
+                    </h3>
+                    <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-azure-400 mb-0.5">
+                        Coming Soon
+                    </span>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm font-medium text-slate-400 mb-4">
+                {period || "In Progress"}
+            </p>
+            <p class="text-xs sm:text-[13px] text-zinc-500 leading-relaxed">
+                {description || "Currently preparing for the next credential."}
+            </p>
+        </div>
+    </article>
+) : (
+    <article class="cert-card snap-end shrink-0 w-82.5 sm:w-97.5 md:w-107.5 rounded-2xl bg-[#ECEEF1] hover:bg-white text-zinc-900 p-5 sm:p-6 flex flex-col justify-start transition-colors duration-300 shadow-lg">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="w-14 h-14 rounded-full bg-[#1C1D21] text-white shrink-0 flex items-center justify-center">
+                <Medal class="w-6 h-6 stroke-[1.75]" />
+            </div>
+
+            <div class="min-w-0">
+                <h3 class="text-base sm:text-lg font-medium text-zinc-900 leading-snug">
+                    {title}
+                </h3>
+                <p class="text-xs sm:text-sm font-medium text-azure-500 mt-0.5">
+                    {issuer}
+                </p>
+            </div>
+        </div>
+
+        <p class="text-xs sm:text-sm font-medium text-zinc-800 mb-3">
+            {period}
+        </p>
+
+        <p class="text-xs sm:text-[13px] text-zinc-500 leading-relaxed">
+            {description}
+        </p>
+    </article>
+)}

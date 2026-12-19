@@ -1,0 +1,213 @@
+---
+import { ChevronsDown, ChevronLeft, ChevronRight } from "@lucide/astro";
+import CertificateCard from "../ui/certificate-card.astro";
+
+interface CertificateItem {
+    id: string;
+    title: string;
+    issuer: string;
+    period: string;
+    description: string;
+}
+
+const certificates: CertificateItem[] = [
+    {
+        id: "cert-0",
+        title: "Coming Soon",
+        issuer: "Coming Soon",
+        period: "00-00-0000 - 00-00-0000",
+        description:
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.",
+    },
+    {
+        id: "cert-1",
+        title: "Siswa Tersertifikasi Gemini",
+        issuer: "Google for Education",
+        period: "27 Nov 2026 – 27 Nov 2029",
+        description:
+            "Karena telah menunjukan pengetahuan, keterampilan, dan kompetensi dasar yang diperlukan untuk menggunakan AI Google di lingkungan pendidikan.",
+    },
+    {
+        id: "cert-2",
+        title: "Belajar Dasar Manajemen Proyek",
+        issuer: "Dicoding",
+        period: "23 Jun 2026 – 23 Jun 2029",
+        description:
+            "Pengenalan peran manajer proyek, siklus proyek (inisiasi hingga penutupan), metodologi Waterfall, Agile, Lean, Six Sigma, serta struktur organisasi dan peran PMO.",
+    },
+    {
+        id: "cert-3",
+        title: "Foundational C# with Microsoft",
+        issuer: "FreeCodeCamp & Microsoft",
+        period: "18 Des 2026",
+        description:
+            "Sintaks dasar C#, console applications, logika pemrograman & control flow, manipulasi data variabel, pembuatan method, serta debugging aplikasi C#",
+    },
+];
+---
+
+<section
+    id="certificates"
+    data-nav-bg="dark"
+    class="relative w-full py-24 md:py-32 bg-[#050507] text-white overflow-hidden select-none"
+>
+    <!-- 1. GARIS VERTIKAL DASHED KANAN (Memudar bergradasi di ujung atas & bawah) -->
+    <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 max-w-7xl mx-auto px-6 flex justify-end [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_82%,transparent_100%)]"
+    >
+        <div class="w-[330px] sm:w-[390px] md:w-[430px] h-full border-x border-dashed border-white/25"></div>
+    </div>
+
+    <!-- 2. HEADER: Judul "Certificates Section" + Garis Horizontal Memudar ke Kanan -->
+    <div class="relative z-10 w-full mb-8">
+        <div class="max-w-7xl mx-auto px-6 flex justify-end">
+            <div class="relative w-[330px] sm:w-[390px] md:w-[430px] py-3.5 px-4">
+                <!-- Garis Horizontal Atas (Tajam di kiri judul, memudar gelap ke arah ujung kanan layar) -->
+                <div
+                    aria-hidden="true"
+                    class="pointer-events-none absolute top-0 left-0 w-[100vw] border-t border-dashed border-white/25 [mask-image:linear-gradient(to_right,black_0%,black_25%,transparent_55%)]"
+                ></div>
+
+                <h2 class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-white leading-none">
+                    Certificates Section
+                </h2>
+
+                <!-- Garis Horizontal Bawah Judul (Tajam di kiri judul, memudar gelap ke arah ujung kanan layar) -->
+                <div
+                    aria-hidden="true"
+                    class="pointer-events-none absolute bottom-0 left-0 w-[100vw] border-b border-dashed border-white/25 [mask-image:linear-gradient(to_right,black_0%,black_25%,transparent_55%)]"
+                ></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. HORIZONTAL CAROUSEL + GARIS BAWAH FULL-WIDTH BERGRADASI KIRI & KANAN -->
+    <div class="relative z-10 w-full pb-8">
+        <div
+            id="cert-carousel"
+            data-lenis-prevent
+            class="flex items-stretch gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar cursor-grab active:cursor-grabbing"
+        >
+            <!-- Spacer Kiri -->
+            <div
+                class="shrink-0 w-[calc(50vw-165px)] sm:w-[calc(50vw-195px)] lg:w-[max(24px,calc(50vw-616px))]"
+                aria-hidden="true"
+            ></div>
+
+            {certificates.map((cert) => (
+                <CertificateCard
+                    id={cert.id}
+                    title={cert.title}
+                    issuer={cert.issuer}
+                    period={cert.period}
+                    description={cert.description}
+                />
+            ))}
+
+            <!-- Spacer Kanan -->
+            <div
+                class="snap-end shrink-0 w-[max(24px,calc(50vw-616px))]"
+                aria-hidden="true"
+            ></div>
+        </div>
+
+        <!-- Garis Horizontal Bawah Carousel (Memudar gelap di ujung kiri & ujung kanan layar) -->
+        <div
+            aria-hidden="true"
+            class="pointer-events-none absolute bottom-0 inset-x-0 border-b border-dashed border-white/25 [mask-image:linear-gradient(to_right,transparent_0%,black_15%,black_85%,transparent_100%)]"
+        ></div>
+    </div>
+
+    <!-- 4. FOOTER SECTION: Kontrol Geser -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 mt-8 flex items-center justify-end">
+        <div class="flex items-center gap-2 px-6">
+            <button
+                id="cert-prev-btn"
+                type="button"
+                aria-label="Previous Certificate"
+                class="w-9 h-9 bg-canvas/5 border border-dashed border-white/20 hover:border-azure-800 text-slate-300 hover:text-azure-400 flex items-center justify-center transition-colors cursor-pointer"
+            >
+                <ChevronLeft class="w-4 h-4 stroke-2" />
+            </button>
+            <button
+                id="cert-next-btn"
+                type="button"
+                aria-label="Next Certificate"
+                class="w-9 h-9 bg-canvas/5 border border-dashed border-white/20 hover:border-azure-800 text-slate-300 hover:text-azure-400 flex items-center justify-center transition-colors cursor-pointer"
+            >
+                <ChevronRight class="w-4 h-4 stroke-2" />
+            </button>
+        </div>
+    </div>
+</section>
+
+<script>
+    function initCertificatesCarousel() {
+        const carousel = document.getElementById("cert-carousel");
+        const prevBtn = document.getElementById("cert-prev-btn");
+        const nextBtn = document.getElementById("cert-next-btn");
+
+        if (!carousel) return;
+
+        // Posisikan langsung di ujung kanan saat load awal (kartu terbaru berada dalam bingkai dashed kanan)
+        requestAnimationFrame(() => {
+            carousel.scrollLeft = carousel.scrollWidth;
+        });
+
+        const getStepWidth = () => {
+            const card = carousel.querySelector<HTMLElement>(".cert-card");
+            return card ? card.offsetWidth + 24 : 454;
+        };
+
+        prevBtn?.addEventListener("click", () => {
+            carousel.scrollBy({ left: -getStepWidth(), behavior: "smooth" });
+        });
+
+        nextBtn?.addEventListener("click", () => {
+            carousel.scrollBy({ left: getStepWidth(), behavior: "smooth" });
+        });
+
+        // Mouse Click & Drag horizontal
+        let isDown = false;
+        let startX = 0;
+        let scrollLeftStart = 0;
+
+        carousel.addEventListener("mousedown", (e) => {
+            isDown = true;
+            carousel.classList.remove("snap-x", "scroll-smooth");
+            startX = e.pageX - carousel.offsetLeft;
+            scrollLeftStart = carousel.scrollLeft;
+        });
+
+        const stopDragging = () => {
+            if (!isDown) return;
+            isDown = false;
+            carousel.classList.add("snap-x", "scroll-smooth");
+        };
+
+        carousel.addEventListener("mouseleave", stopDragging);
+        carousel.addEventListener("mouseup", stopDragging);
+
+        carousel.addEventListener("mousemove", (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - carousel.offsetLeft;
+            const walk = (x - startX) * 1.4;
+            carousel.scrollLeft = scrollLeftStart - walk;
+        });
+    }
+
+    initCertificatesCarousel();
+    document.addEventListener("astro:after-swap", initCertificatesCarousel);
+</script>
+
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>

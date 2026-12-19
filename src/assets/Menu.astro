@@ -1,0 +1,170 @@
+<button
+    id="mobile-menu-btn"
+    aria-label="Toggle Menu"
+    aria-expanded="false"
+    class="md:hidden p-2 rounded-full transition-colors duration-300 cursor-pointer
+         in-data-[surface=light]:text-slate-900 in-data-[surface=light]:hover:text-azure-500
+         in-data-[surface=dark]:text-slate-200 in-data-[surface=dark]:hover:text-azure-400"
+>
+    <svg
+        width="28"
+        height="28"
+        viewBox="0 0 40 40"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="overflow-visible"
+    >
+        <!-- Garis 1 -->
+        <line
+            id="menu-line-1"
+            x1="16.3878"
+            y1="13.2856"
+            x2="3.53205"
+            y2="28.6065"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+        />
+        <!-- Garis 2 (Tengah) -->
+        <line
+            id="menu-line-2"
+            x1="26.3878"
+            y1="13.2856"
+            x2="13.5321"
+            y2="28.6065"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+        />
+        <!-- Garis 3 -->
+        <line
+            id="menu-line-3"
+            x1="36.3878"
+            y1="13.2856"
+            x2="23.5321"
+            y2="28.6065"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+        />
+    </svg>
+</button>
+
+<script>
+    import gsap from "gsap";
+
+    function initMorphMenuButton() {
+        const btn = document.getElementById("mobile-menu-btn");
+        const l1 = document.getElementById("menu-line-1");
+        const l2 = document.getElementById("menu-line-2");
+        const l3 = document.getElementById("menu-line-3");
+
+        if (!btn || !l1 || !l2 || !l3) return;
+
+        let isOpen = false;
+        let isHovered = false;
+
+        // 1. STATE DEFAULT: 3 Garis Miring
+        const toDefault = () => {
+            gsap.to(l1, {
+                attr: {
+                    x1: 16.3878,
+                    y1: 13.2856,
+                    x2: 3.53205,
+                    y2: 28.6065,
+                    "stroke-width": 3,
+                },
+                duration: 0.35,
+                ease: "power3.out",
+            });
+            gsap.to(l2, {
+                attr: {
+                    x1: 26.3878,
+                    y1: 13.2856,
+                    x2: 13.5321,
+                    y2: 28.6065,
+                    "stroke-width": 3,
+                },
+                opacity: 1,
+                duration: 0.35,
+                ease: "power3.out",
+            });
+            gsap.to(l3, {
+                attr: {
+                    x1: 36.3878,
+                    y1: 13.2856,
+                    x2: 23.5321,
+                    y2: 28.6065,
+                    "stroke-width": 3,
+                },
+                duration: 0.35,
+                ease: "power3.out",
+            });
+        };
+
+        // 2. STATE HOVER: 3 Garis Tegak Lurus (|||)
+        const toHover = () => {
+            gsap.to(l1, {
+                attr: { x1: 10, y1: 10, x2: 10, y2: 30, "stroke-width": 3.5 },
+                duration: 0.3,
+                ease: "back.out(1.7)",
+            });
+            gsap.to(l2, {
+                attr: { x1: 20, y1: 10, x2: 20, y2: 30, "stroke-width": 3.5 },
+                opacity: 1,
+                duration: 0.3,
+                ease: "back.out(1.7)",
+            });
+            gsap.to(l3, {
+                attr: { x1: 30, y1: 10, x2: 30, y2: 30, "stroke-width": 3.5 },
+                duration: 0.3,
+                ease: "back.out(1.7)",
+            });
+        };
+
+        // 3. STATE ACTIVE: Silang Simetris (X)
+        const toActive = () => {
+            gsap.to(l1, {
+                attr: { x1: 11, y1: 11, x2: 29, y2: 29, "stroke-width": 3.5 },
+                duration: 0.35,
+                ease: "back.out(1.5)",
+            });
+            gsap.to(l2, {
+                attr: { x1: 20, y1: 20, x2: 20, y2: 20 },
+                opacity: 0,
+                duration: 0.2,
+                ease: "power2.out",
+            });
+            gsap.to(l3, {
+                attr: { x1: 29, y1: 11, x2: 11, y2: 29, "stroke-width": 3.5 },
+                duration: 0.35,
+                ease: "back.out(1.5)",
+            });
+        };
+
+        // Event Listeners
+        btn.addEventListener("mouseenter", () => {
+            isHovered = true;
+            if (!isOpen) toHover();
+        });
+
+        btn.addEventListener("mouseleave", () => {
+            isHovered = false;
+            if (!isOpen) toDefault();
+        });
+
+        btn.addEventListener("click", () => {
+            isOpen = !isOpen;
+            btn.setAttribute("aria-expanded", String(isOpen));
+
+            if (isOpen) {
+                toActive();
+            } else {
+                isHovered ? toHover() : toDefault();
+            }
+        });
+    }
+
+    initMorphMenuButton();
+    document.addEventListener("astro:after-swap", initMorphMenuButton);
+</script>

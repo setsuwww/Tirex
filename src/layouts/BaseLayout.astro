@@ -1,0 +1,67 @@
+---
+import SEO from "../components/SEO.astro";
+import "../global.css";
+
+const {
+    judul = "Katirrxml. — Fullstack Developer",
+    deskripsi = "Portfolio of Katirrxml, a Fullstack Developer building functional and meaningful digital experiences.",
+    gambar = "/og-cover.jpg",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <SEO judul={judul} deskripsi={deskripsi} gambar={gambar} />
+    </head>
+    <body class="bg-canvas text-primary antialiased">
+        <slot />
+
+        <script>
+            import Lenis from "lenis";
+            import gsap from "gsap";
+            import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            function initLuxuryScroll() {
+                const lenis = new Lenis({
+                    duration: 1.35,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    smoothWheel: true,
+                    wheelMultiplier: 0.9,
+                    touchMultiplier: 1.5,
+                });
+
+                lenis.on("scroll", ScrollTrigger.update);
+
+                gsap.ticker.add((time) => {
+                    lenis.raf(time * 1000);
+                });
+                gsap.ticker.lagSmoothing(0);
+
+                document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+                    anchor.addEventListener("click", (e) => {
+                        const href = anchor.getAttribute("href");
+                        if (!href || href === "#") return;
+                        const target = document.querySelector(href);
+                        if (target) {
+                            e.preventDefault();
+                            lenis.scrollTo(target as HTMLElement, {
+                                offset: -20,
+                                duration: 1.5,
+                            });
+                        }
+                    });
+                });
+            }
+
+            initLuxuryScroll();
+            document.addEventListener("astro:after-swap", initLuxuryScroll);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,453 @@
+---
+// Urutan sesuai gambar: Angular di Showroom, diikuti 12 slot dari kiri ke kanan (12 -> 1)
+const skillsData = [
+    {
+        id: "angular",
+        name: "Angular",
+        category: "Frontend",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "vuejs",
+        name: "Vue.js",
+        category: "Frontend",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "react",
+        name: "React",
+        category: "Frontend",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "laravel",
+        name: "Laravel",
+        category: "Backend",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "svelte",
+        name: "Svelte",
+        category: "Frontend",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "vite",
+        name: "Vite",
+        category: "Tools",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "astro",
+        name: "Astro",
+        category: "Frontend",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "tailwind",
+        name: "Tailwind CSS",
+        category: "Frontend",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "nextjs",
+        name: "Next.js",
+        category: "Frontend",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "supabase",
+        name: "Supabase",
+        category: "Database",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "nuxtjs",
+        name: "Nuxt.js",
+        category: "Frontend",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "firebase",
+        name: "Firebase",
+        category: "Database",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "figma",
+        name: "Figma",
+        category: "Tools",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "jest",
+        name: "Jest",
+        category: "Tools",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "cypress",
+        name: "Cypress",
+        category: "Tools",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "docker",
+        name: "Docker",
+        category: "Tools",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "github",
+        name: "Github",
+        category: "Tools",
+        icon: "/favicon.svg",
+    },
+    {
+        id: "gitlab",
+        name: "Gitlab",
+        category: "Tools",
+        icon: "/favicon.svg",
+    },
+];
+
+const categories = ["All Skills", "Frontend", "Backend", "Database", "Tools"];
+---
+
+<section
+    id="skills"
+    data-nav-bg="light"
+    class="w-full py-16 md:py-24 overflow-hidden"
+>
+    <div class="max-w-9xl mx-auto px-6">
+        <!-- Judul Section -->
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-primary mb-6">
+            Skills Section
+        </h2>
+
+        <!-- Filter Bar + Tombol Kontrol Queue -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+            <div
+                id="skill-filters"
+                class="concentric-parent [--inner-r:8px] [--pad:6px] inline-flex flex-wrap items-center gap-1 bg-surface border border-subtle"
+            >
+                {categories.map((cat, idx) => (
+                    <button
+                        type="button"
+                        data-category={cat}
+                        class:list={[
+                            "concentric-child filter-btn px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer border border-transparent",
+                            idx === 0
+                                ? "bg-white text-azure-500 shadow-xs border-subtle-50"
+                                : "text-secondary hover:text-primary border-transparent",
+                        ]}
+                    >
+                        {cat}
+                    </button>
+                ))}
+            </div>
+
+            <!-- Kontrol Geser Antrean (Kanan -> Kiri) -->
+            <div class="flex items-center gap-2">
+                <button
+                    id="skill-next-btn"
+                    type="button"
+                    title="Next Skill (Right to Left)"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface hover:bg-surface-hover border border-subtle text-xs font-medium text-primary transition-colors cursor-pointer"
+                >
+                    <span>Next</span>
+                    <svg
+                        class="w-3.5 h-3.5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 19l-7-7 7-7"
+                        />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Layout Utama: Showroom Hitam (Kiri) + Grid Queue 2 Baris (Kanan) -->
+        <div class="flex flex-col lg:flex-row items-start gap-6">
+            <!-- SHOWROOM HITAM (Onquery Stage) -->
+            <div
+                id="skill-showroom"
+                data-nav-bg="dark"
+                class="group relative w-full sm:w-64 lg:w-[340px] h-[340px] shrink-0 rounded-3xl bg-[#050507] flex flex-col items-center justify-center p-8 shadow-md overflow-hidden select-none"
+            >
+                <!-- Glow Azure Halus di Belakang Logo -->
+                <div class="absolute w-36 h-36 rounded-full bg-azure-500/15 blur-2xl pointer-events-none transition-opacity duration-300 group-hover:opacity-100 opacity-70"></div>
+
+                <!-- Logo Utama yang Sedang Tampil di Showroom -->
+                <img
+                    id="showroom-icon"
+                    src={skillsData[0].icon}
+                    alt={skillsData[0].name}
+                    class="relative z-10 w-32 h-32 object-contain drop-shadow-lg"
+                />
+
+                <!-- Badge Nama & Kategori di Bawah Showroom -->
+                <div class="relative z-10 mt-5 text-center">
+                    <p
+                        id="showroom-name"
+                        class="text-sm font-semibold text-white tracking-wide"
+                    >
+                        {skillsData[0].name}
+                    </p>
+                    <span
+                        id="showroom-category"
+                        class="inline-block mt-1 text-[11px] font-medium text-azure-400"
+                    >
+                        {skillsData[0].category}
+                    </span>
+                </div>
+            </div>
+
+            <!-- ANTREAN ICON (Datang dari Kanan ke Kiri dengan Pola Serpentine 2 Baris) -->
+            <div class="w-full overflow-x-auto pb-4 no-scrollbar">
+                <div
+                    id="skills-queue-grid"
+                    class="grid grid-rows-2 grid-flow-col auto-cols-[118px] sm:auto-cols-[126px] gap-4"
+                >
+                    <!-- Di-render dinamis lewat script agar urutan zig-zag & animasi kanan->kiri presisi -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Data JSON untuk Client Script -->
+<script
+    id="skills-json"
+    type="application/json"
+    set:html={JSON.stringify(skillsData)}
+/>
+<script>
+    import gsap from "gsap";
+
+    interface SkillItem {
+        id: string;
+        name: string;
+        category: string;
+        icon: string;
+    }
+
+    function initSkillsShowroom() {
+        const rawDataEl = document.getElementById("skills-json");
+        const gridEl = document.getElementById("skills-queue-grid");
+        const showroomIcon = document.getElementById(
+            "showroom-icon",
+        ) as HTMLImageElement | null;
+        const showroomName = document.getElementById("showroom-name");
+        const showroomCat = document.getElementById("showroom-category");
+        const nextBtn = document.getElementById("skill-next-btn");
+        const filterBtns =
+            document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+
+        if (
+            !rawDataEl ||
+            !gridEl ||
+            !showroomIcon ||
+            !showroomName ||
+            !showroomCat
+        )
+            return;
+
+        const allSkills: SkillItem[] = JSON.parse(
+            rawDataEl.textContent || "[]",
+        );
+        let activeCategory = "All Skills";
+        let currentList: SkillItem[] = [...allSkills];
+        let autoPlayTimer: number | undefined;
+
+        // Update konten Showroom Hitam dengan animasi masuk dari kanan -> kiri
+        function updateShowroom(skill: SkillItem, animate = true) {
+            if (!showroomIcon || !showroomName || !showroomCat) return;
+
+            if (!animate) {
+                showroomIcon.src = skill.icon;
+                showroomIcon.alt = skill.name;
+                showroomName.textContent = skill.name;
+                showroomCat.textContent = skill.category;
+                return;
+            }
+
+            gsap.to([showroomIcon, showroomName, showroomCat], {
+                x: -24,
+                opacity: 0,
+                duration: 0.18,
+                ease: "power2.in",
+                onComplete: () => {
+                    showroomIcon.src = skill.icon;
+                    showroomIcon.alt = skill.name;
+                    showroomName.textContent = skill.name;
+                    showroomCat.textContent = skill.category;
+
+                    gsap.fromTo(
+                        [showroomIcon, showroomName, showroomCat],
+                        { x: 32, opacity: 0, scale: 0.92 },
+                        {
+                            x: 0,
+                            opacity: 1,
+                            scale: 1,
+                            duration: 0.35,
+                            ease: "back.out(1.5)",
+                        },
+                    );
+                },
+            });
+        }
+
+        // Render antrean 2 baris mengikuti pola kolom zig-zag (kanan ke kiri sesuai diagram ke-2)
+        function renderQueue(animateEntrance = true) {
+            if (!gridEl) return;
+            gridEl.innerHTML = "";
+
+            if (currentList.length === 0) return;
+
+            // Index 0 selalu masuk ke Showroom Hitam; sisanya (index 1..N) masuk ke antrean kanan
+            const activeSkill = currentList[0];
+            const queueSkills = currentList.slice(1);
+
+            updateShowroom(activeSkill, animateEntrance);
+
+            // Atur penempatan grid agar membentuk pola zig-zag seperti nomor 12 -> 1
+            queueSkills.forEach((skill, idx) => {
+                const card = document.createElement("button");
+                card.type = "button";
+                card.title = `${skill.name} (${skill.category})`;
+                card.className =
+                    "skill-tile group relative w-[118px] h-[118px] sm:w-[126px] sm:h-[126px] rounded-2xl bg-white hover:bg-surface/60 border border-subtle hover:border-azure-400 flex flex-col items-center justify-center p-5 transition-colors duration-200 cursor-pointer shadow-2xs";
+
+                // Kolom pertama (idx === 0) ditaruh di baris 1 saja agar ruang bawahnya kosong seperti gambar referensi
+                if (idx === 0 && queueSkills.length >= 4) {
+                    card.style.gridColumn = "1";
+                    card.style.gridRow = "1";
+                }
+
+                card.innerHTML = `
+          <img
+            src="${skill.icon}"
+            alt="${skill.name}"
+            class="w-12 h-12 sm:w-14 sm:h-14 object-contain transition-transform duration-300 group-hover:scale-110"
+            loading="lazy"
+          />
+          <span class="mt-2 text-[11px] font-medium text-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-200 truncate max-w-full">
+            ${skill.name}
+          </span>
+        `;
+
+                // Klik kartu mana pun untuk langsung memindahkannya ke Showroom Hitam
+                card.addEventListener("click", () => {
+                    const targetIndex = currentList.findIndex(
+                        (s) => s.id === skill.id,
+                    );
+                    if (targetIndex > 0) {
+                        const rotated = [
+                            ...currentList.slice(targetIndex),
+                            ...currentList.slice(0, targetIndex),
+                        ];
+                        currentList = rotated;
+                        renderQueue(true);
+                        resetAutoPlay();
+                    }
+                });
+
+                gridEl.appendChild(card);
+            });
+
+            // Animasi icon datang mengalir dari kanan ke kiri
+            if (animateEntrance) {
+                gsap.fromTo(
+                    ".skill-tile",
+                    { x: 65, opacity: 0 },
+                    {
+                        x: 0,
+                        opacity: 1,
+                        duration: 0.45,
+                        stagger: 0.035,
+                        ease: "power3.out",
+                        clearProps: "transform",
+                    },
+                );
+            }
+        }
+
+        // Geser antrean 1 langkah dari kanan ke kiri (index 1 maju ke Showroom, index 0 pindah ke paling kanan belakang)
+        function stepNext() {
+            if (currentList.length <= 1) return;
+            const [first, ...rest] = currentList;
+            currentList = [...rest, first];
+            renderQueue(true);
+        }
+
+        function resetAutoPlay() {
+            if (autoPlayTimer) window.clearInterval(autoPlayTimer);
+            autoPlayTimer = window.setInterval(stepNext, 3500);
+        }
+
+        // Event tombol Filter Kategori
+        filterBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const selected =
+                    btn.getAttribute("data-category") || "All Skills";
+                if (selected === activeCategory) return;
+                activeCategory = selected;
+
+                // Update styling tombol aktif
+                filterBtns.forEach((b) => {
+                    const isMatch =
+                        b.getAttribute("data-category") === activeCategory;
+                    b.className = isMatch
+                        ? "filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer bg-white text-azure-500 shadow-xs border border-subtle"
+                        : "filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer text-secondary hover:text-primary border border-subtle/10";
+                });
+
+                currentList =
+                    activeCategory === "All Skills"
+                        ? [...allSkills]
+                        : allSkills.filter(
+                              (s) => s.category === activeCategory,
+                          );
+
+                renderQueue(true);
+                resetAutoPlay();
+            });
+        });
+
+        nextBtn?.addEventListener("click", () => {
+            stepNext();
+            resetAutoPlay();
+        });
+
+        // Pause autoplay saat user mengarahkan kursor ke area skills
+        const sectionEl = document.getElementById("skills");
+        sectionEl?.addEventListener("mouseenter", () => {
+            if (autoPlayTimer) window.clearInterval(autoPlayTimer);
+        });
+        sectionEl?.addEventListener("mouseleave", resetAutoPlay);
+
+        // Render pertama kali, lalu jalankan autoplay halus
+        renderQueue(true);
+        resetAutoPlay();
+    }
+
+    initSkillsShowroom();
+    document.addEventListener("astro:after-swap", initSkillsShowroom);
+</script>
+
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>

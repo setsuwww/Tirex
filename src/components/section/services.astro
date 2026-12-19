@@ -1,0 +1,227 @@
+---
+import {
+    FileText,
+    PenTool,
+    SlidersHorizontal,
+    Code2,
+    FlaskConical,
+    Rocket,
+} from "@lucide/astro";
+import SkeletonText from "../ui/skeleton-text.astro";
+
+interface ServiceItem {
+    id: string;
+    title: string;
+    description: string;
+    icon: any;
+}
+
+const leftStack: ServiceItem[] = [
+    {
+        id: "discovery",
+        title: "Discovery",
+        description:
+            "Understanding business goals, target users, and core problem statements to define clear project scope and measurable deliverables.",
+        icon: FileText,
+    },
+    {
+        id: "uiux",
+        title: "UI/UX Design",
+        description:
+            "Crafting intuitive user flows, wireframes, and responsive design systems focused on clarity, accessibility, and modern aesthetics.",
+        icon: PenTool,
+    },
+];
+
+const architectureService: ServiceItem = {
+    id: "architecture",
+    title: "Architecture",
+    description:
+        "The right technology is selected based on the product requirements. I design the application architecture, database structure, API contracts, and system flow.",
+    icon: SlidersHorizontal,
+};
+
+const middleStack: ServiceItem[] = [
+    {
+        id: "development",
+        title: "Development",
+        description:
+            "Writing clean, maintainable, and scalable full-stack code using modern frameworks, type safety, and modular best practices.",
+        icon: Code2,
+    },
+    {
+        id: "testing",
+        title: "Testing",
+        description:
+            "Ensuring reliability through unit testing, API validation, performance profiling, and cross-device compatibility checks.",
+        icon: FlaskConical,
+    },
+];
+
+const deploymentService: ServiceItem = {
+    id: "deployment",
+    title: "Deployment",
+    description:
+        "The finished application moves from local development to production through containerization, CI/CD, server configuration, HTTPS, and monitoring.",
+    icon: Rocket,
+};
+---
+
+<section
+    id="services"
+    data-nav-bg="dark"
+    class="w-full py-20 md:py-28 bg-linear-to-b from-[#232528] via-[#141517] to-[#050507] text-white"
+>
+    <div class="max-w-7xl mx-auto px-6">
+        <!-- Judul Section Rata Kanan -->
+        <div class="flex justify-start md:justify-end mb-12">
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-white">
+                Service Section
+            </h2>
+        </div>
+
+        <!-- Bento Grid 4 Kolom -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1.45fr_1fr_1.45fr] gap-4 items-stretch lg:h-120">
+            <!-- KOLOM 1: Discovery & UI/UX Design -->
+            <div class="flex flex-col gap-4">
+                {leftStack.map((item) => {
+                    const IconComponent = item.icon;
+                    return (
+                        <button
+                            type="button"
+                            data-service-card
+                            data-title={item.title}
+                            data-desc={item.description}
+                            class="service-mini-card group text-left flex-1 rounded-2xl bg-[#F3F4F6] hover:bg-white p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 cursor-pointer shadow-sm"
+                        >
+                            <div>
+                                <div class="w-10 h-10 rounded-full bg-[#18181B] text-white flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-105 group-hover:bg-azure-500">
+                                    <IconComponent class="w-5 h-5 stroke-[1.8]" />
+                                </div>
+                                <h3 class="text-base font-medium text-zinc-700 group-hover:text-zinc-950 transition-colors">
+                                    {item.title}
+                                </h3>
+                            </div>
+
+                            <SkeletonText lines={3} class="mt-6" />
+                        </button>
+                    );
+                })}
+            </div>
+
+            <!-- KOLOM 2: Architecture (Featured Light Card) -->
+            <div
+                id="featured-light-card"
+                class="rounded-2xl bg-[#F3F4F6] p-5 sm:p-6 flex flex-col justify-start transition-all duration-300 shadow-md"
+            >
+                <div class="w-10 h-10 rounded-full bg-[#18181B] text-white flex items-center justify-center mb-6">
+                    <architectureService.icon class="w-5 h-5 stroke-[1.8]" />
+                </div>
+
+                <h3
+                    id="featured-light-title"
+                    class="text-2xl sm:text-[26px] font-medium tracking-tight text-zinc-900 mb-4"
+                >
+                    {architectureService.title}
+                </h3>
+
+                <p
+                    id="featured-light-desc"
+                    class="text-sm sm:text-[15px] text-zinc-600 leading-relaxed"
+                >
+                    {architectureService.description}
+                </p>
+            </div>
+
+            <!-- KOLOM 3: Development & Testing -->
+            <div class="flex flex-col gap-4">
+                {middleStack.map((item) => {
+                    const IconComponent = item.icon;
+                    return (
+                        <button
+                            type="button"
+                            data-service-card
+                            data-title={item.title}
+                            data-desc={item.description}
+                            class="service-mini-card group text-left flex-1 rounded-2xl bg-[#F3F4F6] hover:bg-white p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 cursor-pointer shadow-sm"
+                        >
+                            <div>
+                                <div class="w-10 h-10 rounded-full bg-[#18181B] text-white flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-105 group-hover:bg-azure-500">
+                                    <IconComponent class="w-5 h-5 stroke-[1.8]" />
+                                </div>
+                                <h3 class="text-base font-medium text-zinc-700 group-hover:text-zinc-950 transition-colors">
+                                    {item.title}
+                                </h3>
+                            </div>
+
+                            <SkeletonText lines={3} class="mt-6" />
+                        </button>
+                    );
+                })}
+            </div>
+
+            <!-- KOLOM 4: Deployment (Featured Azure Card) -->
+            <div class="rounded-2xl bg-linear-to-b from-[#3B82F6] to-[#2563EB] p-5 sm:p-6 flex flex-col justify-start text-white shadow-lg shadow-azure-500/20">
+                <div class="w-10 h-10 rounded-full bg-white text-azure-600 flex items-center justify-center mb-6 shadow-xs">
+                    <deploymentService.icon class="w-5 h-5 stroke-[1.8]" />
+                </div>
+
+                <h3 class="text-2xl sm:text-[26px] font-medium tracking-tight text-white mb-4">
+                    {deploymentService.title}
+                </h3>
+
+                <p class="text-sm sm:text-[15px] text-blue-100 leading-relaxed">
+                    {deploymentService.description}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    import gsap from "gsap";
+
+    function initInteractiveServices() {
+        const miniCards = document.querySelectorAll<HTMLButtonElement>(
+            "[data-service-card]",
+        );
+        const featuredTitle = document.getElementById("featured-light-title");
+        const featuredDesc = document.getElementById("featured-light-desc");
+
+        if (!miniCards.length || !featuredTitle || !featuredDesc) return;
+
+        miniCards.forEach((card) => {
+            card.addEventListener("click", () => {
+                const newTitle = card.getAttribute("data-title");
+                const newDesc = card.getAttribute("data-desc");
+                if (!newTitle || !newDesc) return;
+
+                miniCards.forEach((c) =>
+                    c.classList.remove("ring-2", "ring-azure-500"),
+                );
+                card.classList.add("ring-2", "ring-azure-500");
+
+                gsap.to([featuredTitle, featuredDesc], {
+                    opacity: 0,
+                    y: 6,
+                    duration: 0.15,
+                    ease: "power2.in",
+                    onComplete: () => {
+                        featuredTitle.textContent = newTitle;
+                        featuredDesc.textContent = newDesc;
+
+                        gsap.to([featuredTitle, featuredDesc], {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.28,
+                            ease: "power2.out",
+                        });
+                    },
+                });
+            });
+        });
+    }
+
+    initInteractiveServices();
+    document.addEventListener("astro:after-swap", initInteractiveServices);
+</script>

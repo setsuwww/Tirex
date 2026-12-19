@@ -1,0 +1,236 @@
+---
+import Menu from "../assets/Menu.astro";
+
+const navItems = [
+    { name: "Home", href: "#home" },
+    { name: "About", href: "#about" },
+    { name: "Skills", href: "#skills" },
+    { name: "Services", href: "#services" },
+    { name: "Certificates", href: "#certificates" },
+    { name: "Projects", href: "#projects" },
+    { name: "Contacts", href: "#contacts" },
+];
+---
+
+<header class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none">
+    <nav
+        id="floating-navbar"
+        data-surface="light"
+        class="group pointer-events-auto max-w-9xl mx-auto h-16 px-6 flex items-center justify-between transition-all duration-300 backdrop-blur-md border rounded-full
+           data-[surface=light]:bg-white/75 data-[surface=light]:border-slate-200/80
+           data-[surface=dark]:bg-zinc-900/65 data-[surface=dark]:border-white/15 data-[surface=dark]:shadow-lg"
+    >
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3">
+            <img
+                src="/Katirstecu.png"
+                alt="logo-brand"
+                class="w-8 h-8 rounded-full group-data-[surface=dark]:invert transition-all duration-300"
+            />
+            <span
+                class="text-lg font-medium tracking-tight transition-colors duration-300
+               in-data-[surface=light]:text-slate-900
+               in-data-[surface=dark]:text-slate-200"
+            >
+                Katirrxml.
+            </span>
+        </a>
+
+        <!-- Navigation Links + Gliding Azure Dots -->
+        <ul
+            id="nav-links-list"
+            class="relative hidden md:flex items-center gap-7"
+        >
+            <!-- Indikator 2 Bola Biru Atas & Bawah yang Meluncur Mulus -->
+            <div
+                id="nav-dots-indicator"
+                aria-hidden="true"
+                class="pointer-events-none absolute top-0 bottom-0 left-0 flex flex-col justify-between items-center py-0 opacity-0
+               in-data-[surface=light]:text-azure-500
+               in-data-[surface=dark]:text-azure-400"
+            >
+                <span class="w-1 h-1 rotate-45 bg-current shadow-[0_0_6px_rgba(0,127,255,0.6)]"></span>
+                <span class="w-1 h-1 rotate-45 bg-current shadow-[0_0_6px_rgba(0,127,255,0.6)]"></span>
+            </div>
+
+            {navItems.map((item, idx) => (
+                <li>
+                    <a
+                        href={item.href}
+                        data-nav-link={item.href}
+                        data-active={idx === 0 ? "true" : "false"}
+                        class="nav-link relative py-2 text-sm font-medium transition-colors duration-300 block
+                   data-[active=true]:in-data-[surface=light]:text-azure-500
+                   data-[active=true]:in-data-[surface=dark]:text-azure-400
+                   data-[active=false]:in-data-[surface=light]:text-slate-600
+                   data-[active=false]:in-data-[surface=light]:hover:text-azure-500
+                   data-[active=false]:in-data-[surface=dark]:text-slate-300
+                   data-[active=false]:in-data-[surface=dark]:hover:text-azure-400"
+                    >
+                        {item.name}
+                    </a>
+                </li>
+            ))}
+        </ul>
+
+        <!-- Mobile Menu Button -->
+        <button
+            aria-label="Toggle Menu"
+            class="md:hidden p-2 rounded-full transition-colors
+             in-data-[surface=light]:text-slate-800 in-data-[surface=dark]:text-slate-200"
+        >
+            <Menu />
+        </button>
+    </nav>
+</header>
+
+<script>
+    import gsap from "gsap";
+
+    function initNavbarFeatures() {
+        const navbar = document.getElementById("floating-navbar");
+        const listEl = document.getElementById("nav-links-list");
+        const indicator = document.getElementById("nav-dots-indicator");
+        const links = Array.from(
+            document.querySelectorAll<HTMLAnchorElement>(".nav-link"),
+        );
+
+        if (!navbar || !listEl || !indicator || !links.length) return;
+
+        let activeLink: HTMLAnchorElement = links[0];
+        let isHoveringNav = false;
+
+        // 1. FUNGSI MENGGERAKKAN DUA BOLA BIRU KE TENGAH LINK TARGET
+        const moveIndicatorTo = (targetEl: HTMLElement, instant = false) => {
+            const listRect = listEl.getBoundingClientRect();
+            const targetRect = targetEl.getBoundingClientRect();
+
+            // Hitung titik tengah link relatif terhadap container <ul>
+            const centerX =
+                targetRect.left - listRect.left + targetRect.width / 2 - 3; // 3px = setengah lebar dot (6px)
+
+            if (instant) {
+                gsap.set(indicator, { x: centerX, opacity: 1 });
+            } else {
+                gsap.to(indicator, {
+                    x: centerX,
+                    opacity: 1,
+                    duration: 0.45,
+                    ease: "power3.out",
+                    overwrite: "auto",
+                });
+            }
+        };
+
+        // Set posisi awal bola biru pada link pertama (Home)
+        requestAnimationFrame(() => moveIndicatorTo(activeLink, true));
+
+        // 2. HOVER GLIDE: Bola biru mengikuti kursor saat pindah antar link
+        links.forEach((link) => {
+            link.addEventListener("mouseenter", () => {
+                isHoveringNav = true;
+                moveIndicatorTo(link, false);
+            });
+        });
+
+        // Saat kursor keluar dari area link, bola biru meluncur pulang ke section yang sedang aktif
+        listEl.addEventListener("mouseleave", () => {
+            isHoveringNav = false;
+            moveIndicatorTo(activeLink, false);
+        });
+
+        // 3. SCROLL-SPY: Deteksi section yang sedang dilihat di layar
+        const sections = links
+            .map((link) => {
+                const id = link.getAttribute("href");
+                return id ? document.querySelector<HTMLElement>(id) : null;
+            })
+            .filter((sec): sec is HTMLElement => sec !== null);
+
+        const setActiveLink = (newActive: HTMLAnchorElement) => {
+            if (activeLink === newActive) return;
+            activeLink = newActive;
+
+            links.forEach((l) => {
+                l.setAttribute(
+                    "data-active",
+                    l === activeLink ? "true" : "false",
+                );
+            });
+
+            // Kalau user tidak sedang hover link lain, geser bola biru otomatis ke section aktif
+            if (!isHoveringNav) {
+                moveIndicatorTo(activeLink, false);
+            }
+        };
+
+        const updateScrollSpy = () => {
+            // Garis baca di 35% tinggi viewport dari atas layar
+            const triggerY = window.scrollY + window.innerHeight * 0.35;
+
+            let currentSection = sections[0];
+            for (const sec of sections) {
+                if (sec.offsetTop <= triggerY) {
+                    currentSection = sec;
+                }
+            }
+
+            // Jika mentok paling bawah halaman, aktifkan section terakhir yang tersedia
+            if (
+                window.innerHeight + window.scrollY >=
+                document.body.offsetHeight - 40
+            ) {
+                currentSection = sections[sections.length - 1];
+            }
+
+            if (currentSection) {
+                const targetHref = `#${currentSection.id}`;
+                const matchedLink = links.find(
+                    (l) => l.getAttribute("href") === targetHref,
+                );
+                if (matchedLink) setActiveLink(matchedLink);
+            }
+        };
+
+        // 4. ADAPTIVE SURFACE: Ubah tema navbar saat melewati latar gelap/terang
+        const updateNavbarSurface = () => {
+            const navRect = navbar.getBoundingClientRect();
+            const checkX = window.innerWidth / 2;
+            const checkY = navRect.top + navRect.height / 2;
+
+            const elementsUnderNav = document.elementsFromPoint(checkX, checkY);
+            for (const el of elementsUnderNav) {
+                const surfaceEl = el.closest("[data-nav-bg]");
+                if (surfaceEl) {
+                    const theme = surfaceEl.getAttribute("data-nav-bg");
+                    if (theme === "dark" || theme === "light") {
+                        if (navbar.getAttribute("data-surface") !== theme) {
+                            navbar.setAttribute("data-surface", theme);
+                        }
+                        return;
+                    }
+                }
+            }
+        };
+
+        const onScroll = () => {
+            updateScrollSpy();
+            updateNavbarSurface();
+        };
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener(
+            "resize",
+            () => {
+                updateNavbarSurface();
+                moveIndicatorTo(activeLink, true);
+            },
+            { passive: true },
+        );
+
+        onScroll();
+    }
+
+    initNavbarFeatures();
+    document.addEventListener("astro:after-swap", initNavbarFeatures);
+</script>

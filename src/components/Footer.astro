@@ -1,0 +1,105 @@
+---
+const navLinks = [
+    { name: "Hero", href: "#home" },
+    { name: "About", href: "#about" },
+    { name: "Skills", href: "#skills" },
+    { name: "Services", href: "#services" },
+    { name: "Certificates", href: "#certificates" },
+    { name: "Projects", href: "#projects" },
+    { name: "Contacts", href: "#contacts" },
+];
+
+const socialMedia = [
+    { label: "IG", value: "kattiirrxml", href: "https://instagram.com" },
+    { label: "Thread", value: "kattiirrxml", href: "https://threads.net" },
+    { label: "TikTok", value: "katirr2sniperr", href: "https://tiktok.com" },
+    {
+        label: "Email",
+        value: "setsumsc@gmail.com",
+        href: "mailto:setsumsc@gmail.com",
+    },
+    { label: "Phone", value: "0814-0177-9390", href: "tel:+6281401779390" },
+];
+---
+
+<footer
+    data-nav-bg="light"
+    class="w-full bg-snow-pure text-void-900 py-10 md:py-12 border-t border-snow-200/80"
+>
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <!-- KOLOM 1 (Kiri) -->
+            <div class="md:col-span-5 flex items-start gap-4">
+                <a href="#home" class="shrink-0 mt-0.5 group">
+                    <img
+                        src="/Katirstecu.png"
+                        alt="Katirrxml logo"
+                        class="w-10 h-10 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                </a>
+
+                <div>
+                    <a
+                        href="#home"
+                        class="text-xl font-medium tracking-tight text-void-900 hover:text-azure-500 transition-colors"
+                    >
+                        Katirrxml.
+                    </a>
+
+                    <p class="mt-1.5 text-sm text-charcoal-500 leading-relaxed max-w-[230px]">
+                        Fullstack developer and Software engineer wanna be
+                    </p>
+
+                    <div class="mt-5 w-44 h-px bg-void-900/80"></div>
+                </div>
+            </div>
+
+            <!-- KOLOM 2 (Tengah): Links -->
+            <div class="md:col-span-3">
+                <h3 class="text-sm font-medium text-void-900 mb-2.5">Links</h3>
+                <ul class="space-y-1.5">
+                    {navLinks.map((link) => (
+                        <li>
+                            <a
+                                href={link.href}
+                                class="text-sm text-charcoal-500 hover:text-azure-500 transition-colors duration-200"
+                            >
+                                {link.name}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            <!-- KOLOM 3 (Kanan): Social Media -->
+            <div class="md:col-span-4">
+                <h3 class="text-sm font-medium text-void-900 mb-2.5">
+                    Social Media
+                </h3>
+                <ul class="space-y-1.5">
+                    {socialMedia.map((item) => (
+                        <li class="text-sm text-charcoal-500">
+                            <span>{item.label} : </span>
+                            <a
+                                href={item.href}
+                                target={
+                                    item.href.startsWith("http")
+                                        ? "_blank"
+                                        : undefined
+                                }
+                                rel={
+                                    item.href.startsWith("http")
+                                        ? "noopener noreferrer"
+                                        : undefined
+                                }
+                                class="hover:text-azure-500 transition-colors duration-200"
+                            >
+                                {item.value}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>

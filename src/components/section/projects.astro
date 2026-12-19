@@ -1,0 +1,530 @@
+---
+import {
+    Flame,
+    Terminal,
+    Copy,
+    Check,
+    ArrowUpRight,
+    Layers,
+    ChevronsDown,
+} from "@lucide/astro";
+
+interface ProjectItem {
+    id: string;
+    number: string;
+    title: string;
+    tagline: string;
+    description: string;
+    stacks: string[];
+    is_hot?: boolean;
+    cli_command?: string;
+    is_azure?: boolean;
+    live_url?: string;
+    repo_url?: string;
+}
+
+const projects: ProjectItem[] = [
+    {
+        id: "ikazuchi",
+        number: "01",
+        title: "Ikazuchi Desktop App",
+        tagline: "High-Performance Code DevTools",
+        description:
+            "Developer-tools for minifying, simplifying, and comparing code with native high performance across all platforms (Windows, macOS, Linux). Also available directly via CLI.",
+        stacks: ["Tauri", "Rust", "Vue", "CLI", "Cross-Platform"],
+        is_hot: true,
+        cli_command: "npm install ikz",
+        is_azure: true,
+        live_url: "#",
+        repo_url: "#",
+    },
+    {
+        id: "sevior",
+        number: "02",
+        title: "Sevior",
+        tagline: "Multi-Tenancy SaaS Project Management",
+        description:
+            "Enterprise-ready SaaS Multi-Tenancy Project Management platform engineered for isolated workspaces, real-time task pipelines, and scalable team collaboration.",
+        stacks: ["Gin (Golang)", "Next.js", "Shadcn/ui", "PostgreSQL", "Neon"],
+        live_url: "#",
+        repo_url: "#",
+    },
+    {
+        id: "artilia-ui",
+        number: "03",
+        title: "ArtiliaUI",
+        tagline: "macOS-Inspired Component Library",
+        description:
+            "A focused UI component library bringing sleek macOS aesthetics to the web—built like shadcn/ui but dedicated purely to refined, copy-pasteable interface components.",
+        stacks: ["Fumadocs", "Tailwind CSS", "Clack", "Chalk", "Shiki"],
+        live_url: "#",
+        repo_url: "#",
+    },
+    {
+        id: "issm-virspeed",
+        number: "04",
+        title: "ISSM-Virspeed",
+        tagline: "Shift Management Information System",
+        description:
+            "Web-based Information System Management for workforce shift scheduling, attendance tracking, and operational reporting with a decoupled full-stack architecture.",
+        stacks: ["Next.js", "Laravel", "Shadcn/ui", "Prisma", "Neon"],
+        live_url: "#",
+        repo_url: "#",
+    },
+    {
+        id: "areact",
+        number: "05",
+        title: "Areact",
+        tagline: "Cloud Folder & File Management",
+        description:
+            "Structured folder and file management system pairing a reactive single-page client with a robust enterprise MVC backend for secure document organization.",
+        stacks: ["Vite", "React", "ASP.NET", "C# (C Sharp)"],
+        live_url: "#",
+        repo_url: "#",
+    },
+    {
+        id: "arthiporia-rg",
+        number: "06",
+        title: "Arthiporia RG",
+        tagline: "AI-Powered Profile Builder PWA",
+        description:
+            "Progressive Web App for building professional portfolios and resumes powered by generative AI assistance, seamless authentication, and realtime cloud sync.",
+        stacks: ["Next.js", "Clerk", "FastAPI", "Firebase", "AI-PWA"],
+        live_url: "#",
+        repo_url: "#",
+    },
+];
+---
+
+<section
+    id="projects"
+    data-nav-bg="dark"
+    class="relative w-full pt-24 pb-0 bg-void-pure text-snow-100 overflow-hidden"
+>
+    <div class="max-w-7xl mx-auto px-6">
+        <!-- Header Section -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+                <h2 class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-snow-100 mt-2">
+                    Projects Section
+                </h2>
+            </div>
+        </div>
+
+        <!-- HORIZONTAL FLEXIBLE ACCORDION GALLERY -->
+        <div
+            id="projects-accordion"
+            class="flex flex-col lg:flex-row gap-3.5 lg:h-[520px] w-full"
+        >
+            {projects.map((project, index) => {
+                const is_first = index === 0;
+                const is_azure = Boolean(project.is_azure);
+
+                return (
+                    <div
+                        data-accordion-panel
+                        data-active={is_first ? "true" : "false"}
+                        data-azure={is_azure ? "true" : "false"}
+                        style="--mx: 50%; --my: 50%; --ascii-radius: 185px;"
+                        class:list={[
+                            "project-panel group relative rounded-3xl border overflow-hidden cursor-pointer select-none",
+                            "transition-[flex,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                            is_azure
+                                ? "bg-[linear-gradient(to_top,#07254f_0%,#0a3b77_26%,#14161a_68%,#050507_100%)]"
+                                : "bg-[linear-gradient(to_top,#23262e_0%,#1c1f24_28%,#14161a_66%,#050507_100%)]",
+                            is_first
+                                ? is_azure
+                                    ? "lg:flex-[4.5] border-azure-400/50 shadow-[0_0_40px_rgba(0,127,255,0.16)]"
+                                    : "lg:flex-[4.5] border-charcoal-600 shadow-[0_0_32px_rgba(5,5,7,0.55)]"
+                                : "lg:flex-1 border-charcoal-700/80 hover:border-charcoal-600",
+                        ]}
+                    >
+                        <!-- ASCII BASE LAYER (z-0, di belakang semua konten) -->
+                        <div
+                            aria-hidden="true"
+                            class="ascii-layer z-0 pointer-events-none absolute inset-0 overflow-hidden opacity-35"
+                        >
+                            <pre class="ascii-grid font-mono text-[11px] leading-[1.15] tracking-[0.22em] text-charcoal-400/45 whitespace-pre select-none"></pre>
+                        </div>
+
+                        <!-- KONTEN SAAT PANEL COLLAPSED (Desktop Vertical Strip) -->
+                        <div class="collapsed-view hidden lg:flex flex-col items-center justify-between h-full py-7 px-3 relative z-10 transition-opacity duration-300">
+                            <div class="flex flex-col items-center gap-2">
+                                <span class="text-xs font-mono text-charcoal-300">
+                                    {project.number}
+                                </span>
+                                {project.is_hot && (
+                                    <span
+                                        title="Hot Project"
+                                        class="w-6 h-6 rounded-full bg-azure-500/20 text-azure-400 flex items-center justify-center"
+                                    >
+                                        <Flame class="w-3.5 h-3.5" />
+                                    </span>
+                                )}
+                            </div>
+
+                            <div class="my-auto flex items-center justify-center">
+                                <span
+                                    class:list={[
+                                        "text-base font-medium tracking-wide whitespace-nowrap [writing-mode:vertical-rl] rotate-180 transition-colors",
+                                        is_azure
+                                            ? "text-azure-300 group-hover:text-snow-pure"
+                                            : "text-charcoal-300 group-hover:text-snow-100",
+                                    ]}
+                                >
+                                    {project.title}
+                                </span>
+                            </div>
+
+                            <div
+                                class:list={[
+                                    "w-2 h-2 rounded-full transition-colors",
+                                    is_azure
+                                        ? "bg-azure-400"
+                                        : "bg-charcoal-600 group-hover:bg-snow-200",
+                                ]}
+                            ></div>
+                        </div>
+
+                        <!-- KONTEN SAAT PANEL EXPANDED -->
+                        <div class="expanded-view relative z-10 h-full p-6 sm:p-8 md:p-9 flex flex-col justify-between transition-opacity duration-300">
+                            <div>
+                                <!-- Top Bar: Nomor + Badge HOT + Link -->
+                                <div class="flex items-center justify-between gap-3 mb-6">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="px-2.5 py-1 rounded-lg bg-charcoal-900/90 border border-charcoal-700 text-xs font-mono text-snow-100">
+                                            {project.number}
+                                        </span>
+
+                                        {project.is_hot && (
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-600 text-snow text-[11px] font-bold uppercase tracking-wider">
+                                                <Flame class="w-3 h-3 fill-current" />
+                                                HOT
+                                            </span>
+                                        )}
+                                    </div>
+
+                                    <div class="flex items-center gap-2">
+                                        {project.live_url && (
+                                            <a
+                                                href={project.live_url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label={`Open ${project.title}`}
+                                                class:list={[
+                                                    "w-9 h-9 rounded-full bg-charcoal-900/90 border border-charcoal-700 text-snow-100 flex items-center justify-center transition-colors",
+                                                    is_azure
+                                                        ? "hover:bg-azure-500 hover:text-void-950 hover:border-azure-400"
+                                                        : "hover:bg-snow-100 hover:text-void-950",
+                                                ]}
+                                            >
+                                                <ArrowUpRight class="w-4 h-4" />
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+
+                                <!-- Judul & Tagline -->
+                                <p
+                                    class:list={[
+                                        "text-xs font-medium uppercase tracking-wider mb-1.5",
+                                        is_azure
+                                            ? "text-azure-400"
+                                            : "text-charcoal-300",
+                                    ]}
+                                >
+                                    {project.tagline}
+                                </p>
+                                <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-snow-100 mb-4">
+                                    {project.title}
+                                </h3>
+
+                                <!-- Deskripsi -->
+                                <p class="text-sm sm:text-[15px] text-snow-100/85 leading-relaxed max-w-xl">
+                                    {project.description}
+                                </p>
+
+                                <!-- CLI Command Line -->
+                                {project.cli_command && (
+                                    <div class="mt-5 inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-void-pure/90 border border-azure-400/40 font-mono text-xs sm:text-sm text-snow-100">
+                                        <Terminal class="w-4 h-4 text-azure-400 shrink-0" />
+                                        <span class="select-all">
+                                            <span class="text-azure-400">
+                                                $
+                                            </span>{" "}
+                                            {project.cli_command}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            data-copy-cli={project.cli_command}
+                                            aria-label="Copy CLI command"
+                                            class="ml-1 p-1.5 rounded-lg bg-charcoal-900 hover:bg-azure-500 text-snow-100 hover:text-void-950 transition-colors cursor-pointer"
+                                        >
+                                            <Copy class="copy-icon w-3.5 h-3.5" />
+                                            <Check class="check-icon hidden w-3.5 h-3.5" />
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+
+                            <!-- Tech Stacks Pills -->
+                            <div class="mt-8 pt-5 border-t border-charcoal-700/80">
+                                <p class="text-[11px] uppercase tracking-wider text-charcoal-400 mb-2.5">
+                                    Tech Stack
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    {project.stacks.map((stack) => (
+                                        <span class="px-3 py-2 rounded-md text-xs font-medium bg-charcoal-900/85 text-snow-100 border border-charcoal-700">
+                                            {stack}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                );
+            })}
+        </div>
+    </div>
+</section>
+
+<style>
+    @media (min-width: 1024px) {
+        .project-panel[data-active="true"] .collapsed-view {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+        }
+
+        .project-panel[data-active="true"] .expanded-view {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .project-panel[data-active="false"] .collapsed-view {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .project-panel[data-active="false"] .expanded-view {
+            opacity: 0;
+            pointer-events: none;
+        }
+    }
+</style>
+
+<script>
+    const ascii_chars = "!@#$%&10";
+
+    const ascii_config = {
+        hover_radius: 35, // Ukuran lingkaran warna ASCII saat hover (px)
+        ascii_interval_ms: 420, // Makin besar = makin lambat perubahannya
+        ascii_mutate_ratio: 0.08, // Persentase sel yang berubah per tick (0.08 = 8%, kalem)
+        lerp_factor: 0.14, // Kehalusan delay radius kursor (0.08 lambat - 0.25 responsif)
+        base_opacity: 0.18, // Seberapa menyatu ASCII dasar ke background
+    };
+
+    let ascii_timer_id = 0;
+
+    function createAsciiMatrix(
+        rows: number,
+        cols: number,
+        seed_offset: number,
+    ): string[][] {
+        const matrix: string[][] = [];
+        for (let r = 0; r < rows; r++) {
+            const row: string[] = [];
+            for (let c = 0; c < cols; c++) {
+                const idx = (r * 7 + c * 13 + seed_offset) % ascii_chars.length;
+                row.push(ascii_chars[idx]);
+            }
+            matrix.push(row);
+        }
+        return matrix;
+    }
+
+    function mutateAsciiMatrix(
+        matrix: string[][],
+        ratio: number,
+        tick: number,
+    ): void {
+        const rows = matrix.length;
+        const cols = matrix[0]?.length ?? 0;
+        const total_updates = Math.max(1, Math.floor(rows * cols * ratio));
+
+        for (let i = 0; i < total_updates; i++) {
+            const r = (tick * 19 + i * 37) % rows;
+            const c = (tick * 29 + i * 53) % cols;
+            const cur_char = matrix[r][c];
+            const cur_idx = ascii_chars.indexOf(cur_char);
+            const next_idx = (cur_idx + 1 + (i % 2)) % ascii_chars.length;
+            matrix[r][c] = ascii_chars[next_idx];
+        }
+    }
+
+    function matrixToText(matrix: string[][]): string {
+        return matrix.map((row) => row.join("")).join("\n");
+    }
+
+    function initProjectsAccordion() {
+        const panels = Array.from(
+            document.querySelectorAll<HTMLElement>("[data-accordion-panel]"),
+        );
+        const copy_btns =
+            document.querySelectorAll<HTMLButtonElement>("[data-copy-cli]");
+
+        if (!panels.length) return;
+
+        const panel_matrices = panels.map((panel, index) => {
+            panel.style.setProperty(
+                "--ascii-radius",
+                `${ascii_config.hover_radius}px`,
+            );
+            panel
+                .querySelectorAll<HTMLElement>(".ascii-layer")
+                .forEach((layer) => {
+                    layer.style.opacity = String(ascii_config.base_opacity);
+                });
+
+            const matrix = createAsciiMatrix(48, 96, index * 5);
+            const initial_text = matrixToText(matrix);
+            panel.querySelectorAll<HTMLElement>(".ascii-grid").forEach((el) => {
+                el.textContent = initial_text;
+            });
+            return matrix;
+        });
+
+        let tick = 0;
+        const renderAsciiSlow = () => {
+            panels.forEach((panel, index) => {
+                const matrix = panel_matrices[index];
+                mutateAsciiMatrix(
+                    matrix,
+                    ascii_config.ascii_mutate_ratio,
+                    tick + index,
+                );
+                const text = matrixToText(matrix);
+                panel
+                    .querySelectorAll<HTMLElement>(".ascii-grid")
+                    .forEach((el) => {
+                        el.textContent = text;
+                    });
+            });
+            tick = (tick + 1) % 9999;
+        };
+
+        if (ascii_timer_id) window.clearInterval(ascii_timer_id);
+        ascii_timer_id = window.setInterval(
+            renderAsciiSlow,
+            ascii_config.ascii_interval_ms,
+        );
+
+        const activatePanel = (target: HTMLElement) => {
+            if (target.getAttribute("data-active") === "true") return;
+
+            panels.forEach((panel) => {
+                const is_current = panel === target;
+                const is_azure = panel.getAttribute("data-azure") === "true";
+
+                panel.setAttribute(
+                    "data-active",
+                    is_current ? "true" : "false",
+                );
+
+                panel.classList.remove(
+                    "lg:flex-1",
+                    "lg:flex-[4.5]",
+                    "border-charcoal-700/80",
+                    "border-charcoal-600",
+                    "border-azure-400/50",
+                    "shadow-[0_0_40px_rgba(0,127,255,0.16)]",
+                    "shadow-[0_0_32px_rgba(5,5,7,0.55)]",
+                );
+
+                if (is_current) {
+                    panel.classList.add("lg:flex-[4.5]");
+                    if (is_azure) {
+                        panel.classList.add(
+                            "border-azure-400/50",
+                            "shadow-[0_0_40px_rgba(0,127,255,0.16)]",
+                        );
+                    } else {
+                        panel.classList.add(
+                            "border-charcoal-600",
+                            "shadow-[0_0_32px_rgba(5,5,7,0.55)]",
+                        );
+                    }
+                } else {
+                    panel.classList.add("lg:flex-1", "border-charcoal-700/80");
+                }
+            });
+        };
+
+        panels.forEach((panel) => {
+            const rect_init = panel.getBoundingClientRect();
+            let target_x = rect_init.width * 0.5;
+            let target_y = rect_init.height * 0.5;
+            let cur_x = target_x;
+            let cur_y = target_y;
+            let raf_id = 0;
+
+            const stepRadiusLerp = () => {
+                cur_x += (target_x - cur_x) * ascii_config.lerp_factor;
+                cur_y += (target_y - cur_y) * ascii_config.lerp_factor;
+                panel.style.setProperty("--mx", `${cur_x.toFixed(1)}px`);
+                panel.style.setProperty("--my", `${cur_y.toFixed(1)}px`);
+
+                if (
+                    Math.abs(target_x - cur_x) > 0.5 ||
+                    Math.abs(target_y - cur_y) > 0.5
+                ) {
+                    raf_id = requestAnimationFrame(stepRadiusLerp);
+                } else {
+                    raf_id = 0;
+                }
+            };
+
+            panel.addEventListener("mousemove", (e) => {
+                const rect = panel.getBoundingClientRect();
+                target_x = e.clientX - rect.left;
+                target_y = e.clientY - rect.top;
+                if (!raf_id) raf_id = requestAnimationFrame(stepRadiusLerp);
+            });
+
+            panel.addEventListener("mouseenter", () => {
+                panel.style.setProperty(
+                    "--ascii-radius",
+                    `${ascii_config.hover_radius}px`,
+                );
+                if (window.innerWidth >= 1024) activatePanel(panel);
+            });
+
+            panel.addEventListener("click", () => activatePanel(panel));
+        });
+
+        copy_btns.forEach((btn) => {
+            btn.addEventListener("click", async (e) => {
+                e.stopPropagation();
+                const cmd = btn.getAttribute("data-copy-cli") || "";
+                const copy_icon = btn.querySelector(".copy-icon");
+                const check_icon = btn.querySelector(".check-icon");
+
+                try {
+                    await navigator.clipboard.writeText(cmd);
+                    copy_icon?.classList.add("hidden");
+                    check_icon?.classList.remove("hidden");
+                    setTimeout(() => {
+                        copy_icon?.classList.remove("hidden");
+                        check_icon?.classList.add("hidden");
+                    }, 2000);
+                } catch {
+                    // Fallback diam jika izin clipboard dibatasi
+                }
+            });
+        });
+    }
+
+    initProjectsAccordion();
+    document.addEventListener("astro:after-swap", initProjectsAccordion);
+</script>
