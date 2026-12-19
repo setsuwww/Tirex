@@ -150,7 +150,7 @@ const projects: ProjectItem[] = [
                         <!-- KONTEN SAAT PANEL COLLAPSED (Desktop Vertical Strip) -->
                         <div class="collapsed-view hidden lg:flex flex-col items-center justify-between h-full py-7 px-3 relative z-10 transition-opacity duration-300">
                             <div class="flex flex-col items-center gap-2">
-                                <span class="text-xs font-mono text-charcoal-300">
+                                <span class="text-xs font-mono text-lime-500">
                                     {project.number}
                                 </span>
                                 {project.is_hot && (
@@ -181,7 +181,7 @@ const projects: ProjectItem[] = [
                                     "w-2 h-2 rounded-full transition-colors",
                                     is_azure
                                         ? "bg-azure-400"
-                                        : "bg-charcoal-600 group-hover:bg-snow-200",
+                                        : "bg-snow-50 group-hover:bg-snow-200",
                                 ]}
                             ></div>
                         </div>
@@ -192,7 +192,14 @@ const projects: ProjectItem[] = [
                                 <!-- Top Bar: Nomor + Badge HOT + Link -->
                                 <div class="flex items-center justify-between gap-3 mb-6">
                                     <div class="flex items-center gap-2.5">
-                                        <span class="px-2.5 py-1 rounded-lg bg-charcoal-900/90 border border-charcoal-700 text-xs font-mono text-snow-100">
+                                        <span
+                                            class:list={[
+                                                "px-2.5 py-1 rounded-lg border text-xs font-mono",
+                                                is_azure
+                                                    ? "bg-orange-900/30 border-orange-900 text-orange-300"
+                                                    : "bg-lime-900/30 border-lime-900 text-lime-400",
+                                            ]}
+                                        >
                                             {project.number}
                                         </span>
 
