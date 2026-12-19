@@ -1,14 +1,5 @@
 ---
-import {
-    Send,
-    CheckCircle2,
-    Copy,
-    Check,
-    Sparkles,
-    Clock,
-    MapPin,
-} from "@lucide/astro";
-
+import { Send, CheckCircle2, Copy, Check, Clock, MapPin } from "@lucide/astro";
 const contact_email = "hello@katirrxml.dev";
 ---
 
@@ -18,6 +9,18 @@ const contact_email = "hello@katirrxml.dev";
     class="relative w-full py-24 md:py-32 bg-void-pure text-snow-pure overflow-hidden"
 >
     <!-- Full-section Interactive ASCII Ocean Canvas -->
+    <div class="flex flex-col md:flex-row md:items-center justify-center gap-4 mb-18">
+        <div>
+            <h2 class="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-snow-100 mt-2">
+                Projects{" "}
+                <span class="font-britney bg-clip-text text-transparent bg-linear-to-r from-azure-500 via-azure-300 to-azure-500">
+                    {" "}
+                    Section{" "}
+                </span>
+            </h2>
+        </div>
+    </div>
+
     <canvas
         id="ascii_ocean_canvas"
         aria-hidden="true"
@@ -95,11 +98,7 @@ const contact_email = "hello@katirrxml.dev";
             <!-- Sisi Kanan: Contact Form Putih Terang -->
             <div class="bg-snow-pure p-7 text-void-900 sm:p-10 lg:col-span-7">
                 <div class="mb-7">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-azure-600">
-                        <Sparkles class="h-3.5 w-3.5" />
-                        GET IN TOUCH
-                    </span>
-                    <h2 class="mt-2 text-3xl font-bold tracking-tight text-void-900">
+                    <h2 class="mt-2 text-3xl font-bold tracking-tight text-primary">
                         Let's Work Together
                     </h2>
                     <p class="mt-1.5 text-sm leading-relaxed text-charcoal-500">
@@ -165,7 +164,7 @@ const contact_email = "hello@katirrxml.dev";
                     <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
                         <button
                             type="submit"
-                            class="inline-flex items-center gap-2 rounded-xl bg-azure-500 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-azure-600 focus:outline-none focus:ring-2 focus:ring-azure-500/30 cursor-pointer"
+                            class="inline-flex items-center gap-2 rounded-md bg-linear-to-b from-azure-500 to-azure-400 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-azure-600 focus:outline-none focus:ring-2 focus:ring-azure-500/30 cursor-pointer"
                         >
                             <Send class="h-4 w-4" />
                             <span>Kirim Pesan</span>

@@ -1,15 +1,33 @@
 ---
+interface Props {
+    judul: string;
+    deskripsi: string;
+    gambar?: string;
+    altGambar?: string;
+    siteName?: string;
+    twitterHandle?: string;
+    tutupIndex?: boolean;
+}
+
 const {
     judul,
     deskripsi,
-    gambar = "/og-cover.jpg",
+    gambar = "/og-cover.png", // Letakkan di folder public/og-cover.png (1200x630px)
+    altGambar = judul,
+    siteName = "Katirrxml.",
+    twitterHandle = "@katirrxml",
     tutupIndex = false,
 } = Astro.props;
-const urlAsli = new URL(Astro.url.pathname, Astro.site).toString();
-const gambarAsli = new URL(gambar, Astro.site).toString();
+
+// Wajib URL penuh (https://...) agar WhatsApp & X bisa menarik gambarnya
+const baseSite = Astro.site ?? Astro.url.origin;
+const urlAsli = new URL(Astro.url.pathname, baseSite).toString();
+const gambarAsli = new URL(gambar, baseSite).toString();
 ---
 
+<!-- Primary Meta Tags -->
 <title>{judul}</title>
+<meta name="title" content={judul} />
 <meta name="description" content={deskripsi} />
 <meta
     name="robots"
@@ -17,7 +35,30 @@ const gambarAsli = new URL(gambar, Astro.site).toString();
 />
 <link rel="canonical" href={urlAsli} />
 <link rel="sitemap" href="/sitemap-index.xml" />
+
+<!-- Open Graph / WhatsApp / Facebook / Discord / LinkedIn -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:url" content={urlAsli} />
 <meta property="og:title" content={judul} />
 <meta property="og:description" content={deskripsi} />
-<meta property="og:url" content={urlAsli} />
 <meta property="og:image" content={gambarAsli} />
+<meta property="og:image:secure_url" content={gambarAsli} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={altGambar} />
+
+<!-- Twitter / X Large Card (Wajib summary_large_image agar banner besar di atas teks) -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content={twitterHandle} />
+<meta name="twitter:creator" content={twitterHandle} />
+<meta name="twitter:url" content={urlAsli} />
+<meta name="twitter:title" content={judul} />
+<meta name="twitter:description" content={deskripsi} />
+<meta name="twitter:image" content={gambarAsli} />
+<meta name="twitter:image:alt" content={altGambar} />
+
+<!-- Warna aksen browser mobile (Android Chrome / Safari) -->
+<meta name="theme-color" content="#050507" />

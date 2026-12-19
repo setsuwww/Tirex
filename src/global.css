@@ -27,6 +27,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Britney";
+  src: url("/fonts/Britney-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ==========================================================================
 2. PRIMITIVE PALETTE TOKENS (Luxury Neutral & Brand Scales)
    ========================================================================== */
@@ -172,6 +180,7 @@
   --font-display: "Archivo", sans-serif;
   --font-heading: "Figtree", sans-serif;
   --font-sans: "PlusJakartaSans", sans-serif;
+  --font-britney: "Britney";
 
   /* Radii */
   --radius-sm: var(--radius-sm);
@@ -197,6 +206,10 @@ h1, h2, h3, h4, h5, h6 {
 
 p, span {
   font-family: var(--font-sans);
+}
+
+.font-britney {
+    font-family: var(--font-britney);
 }
 
 astro-dev-toolbar {

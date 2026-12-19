@@ -14,7 +14,7 @@ export default defineConfig({
     enabled: false // Matikan total
   },
 
-  site: 'https://tirxml.vercel.app',
+  site: 'https://tirexxx.vercel.app',
   trailingSlash: 'never',
   integrations: [sitemap()]
 })

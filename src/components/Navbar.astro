@@ -1,15 +1,6 @@
 ---
 import Menu from "../assets/Menu.astro";
-
-const navItems = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Services", href: "#services" },
-    { name: "Certificates", href: "#certificates" },
-    { name: "Projects", href: "#projects" },
-    { name: "Contacts", href: "#contacts" },
-];
+import { navLinks } from "../constants/navigation";
 ---
 
 <header class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none">
@@ -53,7 +44,7 @@ const navItems = [
                 <span class="w-1 h-1 rotate-45 bg-current shadow-[0_0_6px_rgba(0,127,255,0.6)]"></span>
             </div>
 
-            {navItems.map((item, idx) => (
+            {navLinks.map((item, idx) => (
                 <li>
                     <a
                         href={item.href}
