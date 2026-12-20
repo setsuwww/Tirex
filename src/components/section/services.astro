@@ -4,7 +4,8 @@ import {
     architectureService,
     middleStack,
     deploymentService,
-} from "../../constants/service";
+} from "../../constants/service.ts";
+import SectionTitle from "../ui/section-title.astro";
 import SkeletonText from "../ui/skeleton-text.astro";
 ---
 
@@ -15,16 +16,14 @@ import SkeletonText from "../ui/skeleton-text.astro";
 >
     <div class="max-w-7xl mx-auto px-6">
         <!-- Judul Section Rata Kanan -->
-        <div class="flex justify-start md:justify-end mb-12">
-            <h2 class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-white">
-                Service Section
-            </h2>
+        <div class="flex justify-end mb-12">
+            <SectionTitle title="Included Services" />
         </div>
 
-        <!-- Bento Grid 4 Kolom -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1.45fr_1fr_1.45fr] gap-4 items-stretch lg:h-120">
-            <!-- KOLOM 1: Discovery & UI/UX Design -->
-            <div class="flex flex-col gap-4">
+        <!-- Mobile: Grid 2-1-2-1 | Desktop (lg): 4 Kolom Bento -->
+        <div class="grid grid-cols-2 lg:grid-cols-[1fr_1.45fr_1fr_1.45fr] gap-4 items-stretch lg:h-120">
+            <!-- BARIS 1 (Mobile: 2 Kartu Hitam Full, Icon Rata Kiri) / KOLOM 1 (Desktop) -->
+            <div class="col-span-2 grid grid-cols-2 gap-4 lg:col-span-1 lg:flex lg:flex-col">
                 {leftStack.map((item) => {
                     const IconComponent = item.icon;
                     return (
@@ -33,35 +32,40 @@ import SkeletonText from "../ui/skeleton-text.astro";
                             data-service-card
                             data-title={item.title}
                             data-desc={item.description}
-                            class="service-mini-card group text-left flex-1 rounded-2xl bg-[#F3F4F6] hover:bg-white p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 cursor-pointer shadow-sm"
+                            aria-label={item.title}
+                            title={item.title}
+                            class="service-mini-card group text-left flex-1 rounded-2xl bg-snow-50 border border-white/10 md:border-transparent md:bg-[#F3F4F6] md:hover:bg-white p-5 md:p-6 flex flex-col items-start justify-between transition-all duration-300 hover:-translate-y-1 cursor-pointer shadow-sm"
                         >
-                            <div>
-                                <div class="w-10 h-10 rounded-full bg-[#18181B] text-white flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-105 group-hover:bg-azure-500">
+                            <div class="w-full">
+                                <div class="w-10 h-10 rounded-full bg-linear-to-b from-void-900 to-charcoal-500 md:bg-[#18181B] text-white flex items-center justify-center md:mb-4">
                                     <IconComponent class="w-5 h-5 stroke-[1.8]" />
                                 </div>
-                                <h3 class="text-base font-medium text-zinc-700 group-hover:text-zinc-950 transition-colors">
+                                <h3 class="mt-2 md:m-0 md:block text-base font-medium text-zinc-700">
                                     {item.title}
                                 </h3>
                             </div>
 
-                            <SkeletonText lines={3} class="mt-6" />
+                            <SkeletonText
+                                lines={3}
+                                class="hidden md:block w-full mt-6"
+                            />
                         </button>
                     );
                 })}
             </div>
 
-            <!-- KOLOM 2: Architecture (Featured Light Card) -->
+            <!-- BARIS 2 (Mobile: Putih Full 1 Kolom) / KOLOM 2 (Desktop): Architecture -->
             <div
                 id="featured-light-card"
-                class="rounded-2xl bg-[#F3F4F6] p-5 sm:p-6 flex flex-col justify-start transition-all duration-300 shadow-md"
+                class="col-span-2 lg:col-span-1 rounded-2xl bg-[#F3F4F6] p-5 sm:p-6 flex flex-col items-start justify-start transition-all duration-300 shadow-md"
             >
-                <div class="w-10 h-10 rounded-full bg-[#18181B] text-white flex items-center justify-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-linear-to-b from-void-900 to-charcoal-500 md:bg-[#18181B] text-white flex items-center justify-center mb-5 md:mb-6">
                     <architectureService.icon class="w-5 h-5 stroke-[1.8]" />
                 </div>
 
                 <h3
                     id="featured-light-title"
-                    class="text-2xl sm:text-[26px] font-medium tracking-tight text-zinc-900 mb-4"
+                    class="text-lg sm:text-xl lg:text-[26px] font-medium tracking-tight text-zinc-900 mb-3 md:mb-4"
                 >
                     {architectureService.title}
                 </h3>
@@ -74,8 +78,8 @@ import SkeletonText from "../ui/skeleton-text.astro";
                 </p>
             </div>
 
-            <!-- KOLOM 3: Development & Testing -->
-            <div class="flex flex-col gap-4">
+            <!-- BARIS 3 (Mobile: 2 Kartu Hitam Full, Icon Rata Kiri) / KOLOM 3 (Desktop) -->
+            <div class="col-span-2 grid grid-cols-2 gap-4 lg:col-span-1 lg:flex lg:flex-col">
                 {middleStack.map((item) => {
                     const IconComponent = item.icon;
                     return (
@@ -84,30 +88,35 @@ import SkeletonText from "../ui/skeleton-text.astro";
                             data-service-card
                             data-title={item.title}
                             data-desc={item.description}
-                            class="service-mini-card group text-left flex-1 rounded-2xl bg-[#F3F4F6] hover:bg-white p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 cursor-pointer shadow-sm"
+                            aria-label={item.title}
+                            title={item.title}
+                            class="service-mini-card group text-left flex-1 rounded-2xl bg-snow-50 border border-white/10 md:border-transparent md:bg-[#F3F4F6] md:hover:bg-white p-5 md:p-6 flex flex-col items-start justify-between transition-all duration-300 hover:-translate-y-1 cursor-pointer shadow-sm"
                         >
-                            <div>
-                                <div class="w-10 h-10 rounded-full bg-[#18181B] text-white flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-105 group-hover:bg-azure-500">
+                            <div class="w-full">
+                                <div class="w-10 h-10 rounded-full bg-linear-to-b from-void-900 to-charcoal-500 md:bg-[#18181B] text-white flex items-center justify-center md:mb-4">
                                     <IconComponent class="w-5 h-5 stroke-[1.8]" />
                                 </div>
-                                <h3 class="text-base font-medium text-zinc-700 group-hover:text-zinc-950 transition-colors">
+                                <h3 class="mt-2 md:m-0 md:block text-base font-medium text-zinc-700">
                                     {item.title}
                                 </h3>
                             </div>
 
-                            <SkeletonText lines={3} class="mt-6" />
+                            <SkeletonText
+                                lines={3}
+                                class="hidden md:block w-full mt-6"
+                            />
                         </button>
                     );
                 })}
             </div>
 
-            <!-- KOLOM 4: Deployment (Featured Azure Card) -->
-            <div class="rounded-2xl bg-linear-to-b from-[#3B82F6] to-[#2563EB] p-5 sm:p-6 flex flex-col justify-start text-white shadow-lg shadow-azure-500/20">
-                <div class="w-10 h-10 rounded-full bg-white text-azure-600 flex items-center justify-center mb-6 shadow-xs">
+            <!-- BARIS 4 (Mobile: Biru Full 1 Kolom) / KOLOM 4 (Desktop): Deployment -->
+            <div class="col-span-2 lg:col-span-1 rounded-2xl bg-linear-to-b from-[#3B82F6] to-[#2563EB] p-5 sm:p-6 flex flex-col items-start justify-start text-white shadow-lg shadow-azure-500/20">
+                <div class="w-10 h-10 rounded-full bg-white text-azure-600 flex items-center justify-center mb-5 md:mb-6 shadow-xs">
                     <deploymentService.icon class="w-5 h-5 stroke-[1.8]" />
                 </div>
 
-                <h3 class="text-2xl sm:text-[26px] font-medium tracking-tight text-white mb-4">
+                <h3 class="text-xl sm:text-2xl lg:text-[26px] font-medium tracking-tight text-white mb-3 md:mb-4">
                     {deploymentService.title}
                 </h3>
 
@@ -120,19 +129,32 @@ import SkeletonText from "../ui/skeleton-text.astro";
 </section>
 
 <script>
-    import gsap from "gsap";
+    interface ServicesController {
+        cleanup: () => void;
+    }
+
+    let servicesController: ServicesController | null = null;
 
     function initInteractiveServices() {
-        const miniCards = document.querySelectorAll<HTMLButtonElement>(
-            "[data-service-card]",
+        servicesController?.cleanup();
+        servicesController = null;
+
+        const miniCards = Array.from(
+            document.querySelectorAll<HTMLButtonElement>("[data-service-card]"),
         );
         const featuredTitle = document.getElementById("featured-light-title");
         const featuredDesc = document.getElementById("featured-light-desc");
 
         if (!miniCards.length || !featuredTitle || !featuredDesc) return;
 
+        const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        const cleanups: Array<() => void> = [];
+
         miniCards.forEach((card) => {
-            card.addEventListener("click", () => {
+            const onClick = () => {
                 const newTitle = card.getAttribute("data-title");
                 const newDesc = card.getAttribute("data-desc");
                 if (!newTitle || !newDesc) return;
@@ -142,27 +164,75 @@ import SkeletonText from "../ui/skeleton-text.astro";
                 );
                 card.classList.add("ring-2", "ring-azure-500");
 
-                gsap.to([featuredTitle, featuredDesc], {
-                    opacity: 0,
-                    y: 6,
-                    duration: 0.15,
-                    ease: "power2.in",
-                    onComplete: () => {
-                        featuredTitle.textContent = newTitle;
-                        featuredDesc.textContent = newDesc;
+                const applyContent = () => {
+                    featuredTitle.textContent = newTitle;
+                    featuredDesc.textContent = newDesc;
+                };
 
-                        gsap.to([featuredTitle, featuredDesc], {
-                            opacity: 1,
-                            y: 0,
-                            duration: 0.28,
-                            ease: "power2.out",
-                        });
-                    },
-                });
-            });
+                if (prefersReducedMotion || !featuredTitle.animate) {
+                    applyContent();
+                    return;
+                }
+
+                [featuredTitle, featuredDesc].forEach((el) =>
+                    el.getAnimations().forEach((a) => a.cancel()),
+                );
+
+                const outAnim = featuredTitle.animate(
+                    [
+                        { opacity: 1, transform: "translate3d(0, 0, 0)" },
+                        { opacity: 0, transform: "translate3d(0, 6px, 0)" },
+                    ],
+                    { duration: 140, easing: "ease-in", fill: "forwards" },
+                );
+
+                featuredDesc.animate(
+                    [
+                        { opacity: 1, transform: "translate3d(0, 0, 0)" },
+                        { opacity: 0, transform: "translate3d(0, 6px, 0)" },
+                    ],
+                    { duration: 140, easing: "ease-in", fill: "forwards" },
+                );
+
+                outAnim.onfinish = () => {
+                    applyContent();
+                    [featuredTitle, featuredDesc].forEach((el) => {
+                        el.animate(
+                            [
+                                {
+                                    opacity: 0,
+                                    transform: "translate3d(0, -6px, 0)",
+                                },
+                                {
+                                    opacity: 1,
+                                    transform: "translate3d(0, 0, 0)",
+                                },
+                            ],
+                            {
+                                duration: 240,
+                                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                                fill: "forwards",
+                            },
+                        );
+                    });
+                };
+            };
+
+            card.addEventListener("click", onClick);
+            cleanups.push(() => card.removeEventListener("click", onClick));
         });
+
+        servicesController = {
+            cleanup: () => {
+                cleanups.forEach((fn) => fn());
+            },
+        };
     }
 
     initInteractiveServices();
+    document.addEventListener("astro:before-swap", () => {
+        servicesController?.cleanup();
+        servicesController = null;
+    });
     document.addEventListener("astro:after-swap", initInteractiveServices);
 </script>

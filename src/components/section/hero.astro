@@ -1,5 +1,6 @@
 ---
-const heroBgUrl = "/Moon.avif";
+import { Image } from "astro:assets";
+import heroBg from "../../assets/Moon.avif";
 ---
 
 <section id="home" class="w-full" data-nav-bg="light">
@@ -8,26 +9,38 @@ const heroBgUrl = "/Moon.avif";
         <!-- Kartu Hero dengan atribut data-nav-bg="dark" -->
         <div
             data-nav-bg="dark"
-            class="hero-card relative rounded-3xl overflow-hidden min-h-[700px] flex flex-col items-center justify-center text-center px-6 bg-cover bg-fixed shadow-sm"
-            style={`background-image: url('${heroBgUrl}');`}
+            class="hero-card relative rounded-3xl overflow-hidden min-h-175 flex flex-col items-center justify-center text-center px-6 shadow-sm"
         >
+            <!-- Background Image Astro (Responsif agar HP cuma download ukuran kecil) -->
+            <Image
+                src={heroBg}
+                alt="Minimalist dark moon horizon"
+                widths={[480, 768, 1280, 1920]}
+                sizes="(max-width: 640px) 480px, (max-width: 1024px) 768px, 1280px"
+                quality={75}
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none select-none"
+            />
+
             <!-- Overlay Gelap Halus -->
             <div class="absolute inset-0 bg-black/65 z-0"></div>
 
             <!-- Konten Tengah -->
             <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
                 <!-- Subjudul Role -->
-                <p class="hero-subtitle text-lg md:text-xl font-medium text-amber-300 mb-3 tracking-wide">
+                <p class="hero-anim hero-delay-1 text-lg md:text-xl font-medium text-amber-300 mb-3 tracking-wide">
                     Fullstack Developer
                 </p>
 
                 <!-- Headline Utama -->
-                <h1 class="hero-title font-archivo text-4xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-white leading-[-4%] mb-5 uppercase">
+                <h1 class="hero-anim hero-delay-2 font-archivo text-4xl sm:text-7xl md:text-8xl font-extrabold tracking-[-0.04em] text-white leading-none mb-5 uppercase">
                     HELLO EVERYONE
                 </h1>
 
                 <!-- Deskripsi -->
-                <p class="hero-desc max-w-xl mx-auto text-sm md:text-base text-slate-200 leading-relaxed">
+                <p class="hero-anim hero-delay-3 max-w-xl mx-auto text-sm md:text-base text-slate-200 leading-relaxed">
                     In this portfolio I want to explain interesting facts about
                     me, starting from skills, projects and hobbies, I want to
                     show y'all my programming skills in more detail So, welcome
@@ -36,12 +49,12 @@ const heroBgUrl = "/Moon.avif";
             </div>
         </div>
 
-        <!-- Footer Hero: Scroll Down (Di luar card, rata kiri) -->
-        <div class="mt-8 flex items-center justify-start">
+        <!-- Footer Hero: Scroll Down -->
+        <div class="mt-8 flex items-center justify-center">
             <a
                 href="#about"
                 id="scroll-down-btn"
-                class="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-azure-500 transition-colors group"
+                class="hero-anim hero-delay-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-azure-500 transition-colors group"
             >
                 <span>Scroll Down</span>
                 <span class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-current group-hover:translate-y-0.5 transition-transform duration-200">
@@ -65,46 +78,41 @@ const heroBgUrl = "/Moon.avif";
     </div>
 </section>
 
-<script>
-    import gsap from "gsap";
-
-    function initHeroAnimation() {
-        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-        tl.from(".hero-subtitle", {
-            y: 20,
-            opacity: 0,
-            duration: 0.6,
-            delay: 0.1,
-        })
-            .from(
-                ".hero-title",
-                {
-                    y: 30,
-                    opacity: 0,
-                    duration: 0.7,
-                },
-                "-=0.3",
-            )
-            .from(
-                ".hero-desc",
-                {
-                    y: 20,
-                    opacity: 0,
-                    duration: 0.6,
-                },
-                "-=0.4",
-            )
-            .from(
-                "#scroll-down-btn",
-                {
-                    y: 10,
-                    opacity: 0,
-                    duration: 0.5,
-                },
-                "-=0.2",
-            );
+<style>
+    @keyframes heroFadeUp {
+        from {
+            opacity: 0;
+            transform: translate3d(0, 18px, 0);
+        }
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
     }
 
-    document.addEventListener("DOMContentLoaded", initHeroAnimation);
-</script>
+    .hero-anim {
+        opacity: 0;
+        animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-delay-1 {
+        animation-delay: 0.08s;
+    }
+    .hero-delay-2 {
+        animation-delay: 0.22s;
+    }
+    .hero-delay-3 {
+        animation-delay: 0.36s;
+    }
+    .hero-delay-4 {
+        animation-delay: 0.48s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero-anim {
+            opacity: 1;
+            animation: none;
+            transform: none;
+        }
+    }
+</style>

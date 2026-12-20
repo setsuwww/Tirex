@@ -1,6 +1,7 @@
 ---
 import { Flame, Terminal, Copy, Check, ArrowUpRight } from "@lucide/astro";
-import { projects } from "../../constants/project";
+import { projects } from "../../constants/project.ts";
+import SectionTitle from "../ui/section-title.astro";
 ---
 
 <section
@@ -10,18 +11,14 @@ import { projects } from "../../constants/project";
 >
     <div class="max-w-7xl mx-auto px-6">
         <!-- Header Section -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-            <div>
-                <h2 class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-snow-100 mt-2">
-                    Projects Section
-                </h2>
-            </div>
+        <div class="flex justify-start mb-12">
+            <SectionTitle title="Project Collection" />
         </div>
 
-        <!-- HORIZONTAL FLEXIBLE ACCORDION GALLERY -->
+        <!-- MOBILE CAROUSEL (< lg) & DESKTOP FLEXIBLE ACCORDION (>= lg) -->
         <div
             id="projects-accordion"
-            class="flex flex-col lg:flex-row gap-3.5 lg:h-[520px] w-full"
+            class="flex flex-row gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2 lg:pb-0 lg:overflow-visible lg:gap-3.5 lg:h-[520px] w-full"
         >
             {projects.map((project, index) => {
                 const is_first = index === 0;
@@ -30,10 +27,12 @@ import { projects } from "../../constants/project";
                 return (
                     <div
                         data-accordion-panel
+                        data-index={index}
                         data-active={is_first ? "true" : "false"}
                         data-azure={is_azure ? "true" : "false"}
                         class:list={[
                             "project-panel group relative rounded-3xl border overflow-hidden cursor-pointer select-none",
+                            "w-[86vw] sm:w-[72vw] shrink-0 snap-center lg:w-auto lg:shrink",
                             "transition-[flex,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                             is_azure
                                 ? "bg-[linear-gradient(to_top,#07254f_0%,#0a3b77_26%,#14161a_68%,#050507_100%)]"
@@ -45,7 +44,6 @@ import { projects } from "../../constants/project";
                                 : "lg:flex-1 border-charcoal-700/80 hover:border-charcoal-600",
                         ]}
                     >
-                        <!-- ASCII BASE LAYER (z-0, di belakang semua konten) -->
                         <div
                             aria-hidden="true"
                             class="ascii-layer z-0 pointer-events-none absolute inset-0 overflow-hidden opacity-35"
@@ -198,10 +196,38 @@ import { projects } from "../../constants/project";
                 );
             })}
         </div>
+
+        <div
+            id="projects-carousel-dots"
+            class="mt-5 flex items-center justify-center gap-2 lg:hidden"
+            aria-label="Projects carousel pagination"
+        >
+            {projects.map((project, idx) => (
+                <button
+                    type="button"
+                    data-carousel-dot={idx}
+                    aria-label={`Slide ke ${project.title}`}
+                    class:list={[
+                        "h-2 transition-all duration-300 cursor-pointer",
+                        idx === 0
+                            ? "w-6 bg-azure-400"
+                            : "w-2 bg-charcoal-600 hover:bg-charcoal-400",
+                    ]}
+                />
+            ))}
+        </div>
     </div>
 </section>
 
 <style>
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
     @media (min-width: 1024px) {
         .project-panel[data-active="true"] .collapsed-view {
             opacity: 0;
@@ -234,9 +260,15 @@ import { projects } from "../../constants/project";
         ascii_interval_ms: 420,
         ascii_mutate_ratio: 0.08,
         base_opacity: 0.18,
+        rows: 48,
+        cols: 96,
     };
 
-    let ascii_timer_id = 0;
+    interface ProjectsController {
+        cleanup: () => void;
+    }
+
+    let projects_controller: ProjectsController | null = null;
 
     function createAsciiMatrix(
         rows: number,
@@ -279,53 +311,138 @@ import { projects } from "../../constants/project";
     }
 
     function initProjectsAccordion() {
+        projects_controller?.cleanup();
+        projects_controller = null;
+
+        const section = document.getElementById("projects");
         const panels = Array.from(
             document.querySelectorAll<HTMLElement>("[data-accordion-panel]"),
         );
-        const copy_btns =
-            document.querySelectorAll<HTMLButtonElement>("[data-copy-cli]");
+        const copy_btns = Array.from(
+            document.querySelectorAll<HTMLButtonElement>("[data-copy-cli]"),
+        );
 
-        if (!panels.length) return;
+        if (!section || !panels.length) return;
 
-        const panel_matrices = panels.map((panel, index) => {
+        let ascii_timer_id = 0;
+        let disposed = false;
+        let is_in_viewport = false;
+        let is_page_visible = !document.hidden;
+
+        const reduced_motion_mq = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        );
+        let prefers_reduced_motion = reduced_motion_mq.matches;
+
+        const panel_data = panels.map((panel, index) => {
             panel
                 .querySelectorAll<HTMLElement>(".ascii-layer")
                 .forEach((layer) => {
                     layer.style.opacity = String(ascii_config.base_opacity);
                 });
 
-            const matrix = createAsciiMatrix(48, 96, index * 5);
+            const grid_els = Array.from(
+                panel.querySelectorAll<HTMLElement>(".ascii-grid"),
+            );
+            const matrix = createAsciiMatrix(
+                ascii_config.rows,
+                ascii_config.cols,
+                index * 5,
+            );
             const initial_text = matrixToText(matrix);
-            panel.querySelectorAll<HTMLElement>(".ascii-grid").forEach((el) => {
+            grid_els.forEach((el) => {
                 el.textContent = initial_text;
             });
-            return matrix;
+
+            return { panel, grid_els, matrix };
         });
 
         let tick = 0;
         const renderAsciiSlow = () => {
-            panels.forEach((panel, index) => {
-                const matrix = panel_matrices[index];
+            if (
+                disposed ||
+                prefers_reduced_motion ||
+                !is_in_viewport ||
+                !is_page_visible
+            ) {
+                return;
+            }
+
+            const is_desktop = window.innerWidth >= 1024;
+
+            panel_data.forEach(({ panel, grid_els, matrix }, index) => {
+                if (
+                    is_desktop &&
+                    panel.getAttribute("data-active") !== "true"
+                ) {
+                    return;
+                }
+
                 mutateAsciiMatrix(
                     matrix,
                     ascii_config.ascii_mutate_ratio,
                     tick + index,
                 );
                 const text = matrixToText(matrix);
-                panel
-                    .querySelectorAll<HTMLElement>(".ascii-grid")
-                    .forEach((el) => {
-                        el.textContent = text;
-                    });
+                grid_els.forEach((el) => {
+                    el.textContent = text;
+                });
             });
+
             tick = (tick + 1) % 9999;
         };
 
-        if (ascii_timer_id) window.clearInterval(ascii_timer_id);
-        ascii_timer_id = window.setInterval(
-            renderAsciiSlow,
-            ascii_config.ascii_interval_ms,
+        const stopInterval = () => {
+            if (ascii_timer_id) {
+                window.clearInterval(ascii_timer_id);
+                ascii_timer_id = 0;
+            }
+        };
+
+        const syncAnimationState = () => {
+            if (disposed) return;
+            if (prefers_reduced_motion) {
+                stopInterval();
+                return;
+            }
+            if (is_in_viewport && is_page_visible) {
+                if (!ascii_timer_id) {
+                    ascii_timer_id = window.setInterval(
+                        renderAsciiSlow,
+                        ascii_config.ascii_interval_ms,
+                    );
+                }
+            } else {
+                stopInterval();
+            }
+        };
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.target === section) {
+                        is_in_viewport = entry.isIntersecting;
+                        syncAnimationState();
+                    }
+                }
+            },
+            { threshold: 0.01 },
         );
+        observer.observe(section);
+
+        const handleVisibilityChange = () => {
+            is_page_visible = !document.hidden;
+            syncAnimationState();
+        };
+        document.addEventListener("visibilitychange", handleVisibilityChange);
+
+        const handleReducedMotionChange = (e: MediaQueryListEvent) => {
+            prefers_reduced_motion = e.matches;
+            syncAnimationState();
+        };
+        reduced_motion_mq.addEventListener("change", handleReducedMotionChange);
+
+        syncAnimationState();
 
         const activatePanel = (target: HTMLElement) => {
             if (target.getAttribute("data-active") === "true") return;
@@ -368,16 +485,25 @@ import { projects } from "../../constants/project";
             });
         };
 
+        const panel_cleanups: Array<() => void> = [];
         panels.forEach((panel) => {
-            panel.addEventListener("mouseenter", () => {
+            const onMouseEnter = () => {
                 if (window.innerWidth >= 1024) activatePanel(panel);
-            });
+            };
+            const onClick = () => activatePanel(panel);
 
-            panel.addEventListener("click", () => activatePanel(panel));
+            panel.addEventListener("mouseenter", onMouseEnter);
+            panel.addEventListener("click", onClick);
+
+            panel_cleanups.push(() => {
+                panel.removeEventListener("mouseenter", onMouseEnter);
+                panel.removeEventListener("click", onClick);
+            });
         });
 
+        const copy_cleanups: Array<() => void> = [];
         copy_btns.forEach((btn) => {
-            btn.addEventListener("click", async (e) => {
+            const onCopyClick = async (e: Event) => {
                 e.stopPropagation();
                 const cmd = btn.getAttribute("data-copy-cli") || "";
                 const copy_icon = btn.querySelector(".copy-icon");
@@ -387,14 +513,87 @@ import { projects } from "../../constants/project";
                     await navigator.clipboard.writeText(cmd);
                     copy_icon?.classList.add("hidden");
                     check_icon?.classList.remove("hidden");
-                    setTimeout(() => {
+                    window.setTimeout(() => {
                         copy_icon?.classList.remove("hidden");
                         check_icon?.classList.add("hidden");
                     }, 2000);
                 } catch {
                     // Fallback diam jika izin clipboard dibatasi
                 }
+            };
+
+            btn.addEventListener("click", onCopyClick);
+            copy_cleanups.push(() =>
+                btn.removeEventListener("click", onCopyClick),
+            );
+        });
+
+        projects_controller = {
+            cleanup: () => {
+                disposed = true;
+                stopInterval();
+                observer.disconnect();
+                document.removeEventListener(
+                    "visibilitychange",
+                    handleVisibilityChange,
+                );
+                reduced_motion_mq.removeEventListener(
+                    "change",
+                    handleReducedMotionChange,
+                );
+                panel_cleanups.forEach((fn) => fn());
+                copy_cleanups.forEach((fn) => fn());
+            },
+        };
+        const accordion = document.getElementById("projects-accordion");
+        const dots = Array.from(
+            document.querySelectorAll<HTMLButtonElement>("[data-carousel-dot]"),
+        );
+        let activeMobileIndex = 0;
+
+        const updateDots = (activeIdx: number) => {
+            if (activeIdx === activeMobileIndex) return;
+            activeMobileIndex = activeIdx;
+            dots.forEach((dot, idx) => {
+                const isMatch = idx === activeIdx;
+                dot.classList.toggle("w-6", isMatch);
+                dot.classList.toggle("bg-azure-400", isMatch);
+                dot.classList.toggle("w-1.5", !isMatch);
+                dot.classList.toggle("bg-charcoal-600", !isMatch);
             });
+        };
+
+        // Observer untuk mendeteksi kartu mana yang sedang di tengah layar mobile
+        const slideObserver = new IntersectionObserver(
+            (entries) => {
+                if (window.innerWidth >= 1024) return;
+                for (const entry of entries) {
+                    if (entry.isIntersecting) {
+                        const idx = Number(
+                            (entry.target as HTMLElement).dataset.index || 0,
+                        );
+                        updateDots(idx);
+                    }
+                }
+            },
+            { root: accordion, threshold: 0.6 },
+        );
+        panels.forEach((panel) => slideObserver.observe(panel));
+
+        // Klik dot untuk langsung geser ke kartu tersebut
+        const dotCleanups: Array<() => void> = [];
+        dots.forEach((dot, idx) => {
+            const onDotClick = () => {
+                panels[idx]?.scrollIntoView({
+                    behavior: prefers_reduced_motion ? "auto" : "smooth",
+                    block: "nearest",
+                    inline: "center",
+                });
+            };
+            dot.addEventListener("click", onDotClick);
+            dotCleanups.push(() =>
+                dot.removeEventListener("click", onDotClick),
+            );
         });
     }
 

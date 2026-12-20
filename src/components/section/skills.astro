@@ -1,326 +1,358 @@
 ---
-import { skillsData } from "../../constants/skill";
+import {
+    delays,
+    stageBackend,
+    stageBuild,
+    stageDeploy,
+    stageDesign,
+    stageDevelopment,
+    stageFrontend,
+    stageTesting,
+} from "../../constants/skill";
 
-const categories = ["All Skills", "Frontend", "Backend", "Database", "Tools"];
+import SectionTitle from "../ui/section-title.astro";
+import { ChevronLeft, ChevronRight } from "@lucide/astro";
 ---
 
-<section
-    id="skills"
-    data-nav-bg="light"
-    class="w-full py-16 md:py-24 overflow-hidden"
->
-    <div class="max-w-9xl mx-auto px-6">
-        <!-- Judul Section -->
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-primary mb-6">
-            Skills Section
-        </h2>
+<section id="skills" data-nav-bg="light" class="w-full py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-6">
+        <!-- Header Section -->
+        <div class="flex justify-start mb-12">
+            <SectionTitle title="Skills Section" />
+        </div>
 
-        <!-- Filter Bar + Tombol Kontrol Queue -->
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
-            <div
-                id="skill-filters"
-                class="concentric-parent [--inner-r:8px] [--pad:6px] inline-flex flex-wrap items-center gap-1 bg-surface border border-subtle"
-            >
-                {categories.map((cat, idx) => (
-                    <button
-                        type="button"
-                        data-category={cat}
-                        class:list={[
-                            "concentric-child filter-btn px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer border border-transparent",
-                            idx === 0
-                                ? "bg-white text-azure-500 shadow-xs border-subtle-50"
-                                : "text-secondary hover:text-primary border-transparent",
-                        ]}
-                    >
-                        {cat}
-                    </button>
-                ))}
-            </div>
+        <!-- Papan Utuh End-to-End Flow -->
+        <div
+            id="skills-flow-board"
+            class="flow-board relative bg-[#EAEAEA]/75 border border-subtle rounded-2xl overflow-x-auto no-scrollbar"
+        >
+            <div class="tree-canvas relative w-max min-w-full flex items-center gap-10 md:gap-12 px-6 py-8 sm:px-10 sm:py-12 md:px-12 md:py-14">
+                <!-- Satu Layer SVG Orthogonal di Belakang Node -->
+                <svg
+                    id="unified-tree-lines"
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-0 w-full h-full z-0 overflow-visible"
+                ></svg>
 
-            <!-- Kontrol Geser Antrean (Kanan -> Kiri) -->
-            <div class="flex items-center gap-2">
-                <button
-                    id="skill-next-btn"
-                    type="button"
-                    title="Next Skill (Right to Left)"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface hover:bg-surface-hover border border-subtle text-xs font-medium text-primary transition-colors cursor-pointer"
-                >
-                    <span>Next</span>
-                    <svg
-                        class="w-3.5 h-3.5"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
+                <!-- ROOT KIRI: Fullstack -->
+                <div class="relative z-10 shrink-0">
+                    <div
+                        data-tree-root
+                        style={`--reveal-delay: ${delays.root}ms;`}
+                        class="flow-node inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#050507] text-white text-xs font-medium border border-charcoal-700 shadow-xs whitespace-nowrap md:cursor-pointer"
                     >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M15 19l-7-7 7-7"
+                        <span class="w-1.5 h-1.5 rotate-45 bg-azure-400 shrink-0"></span>
+                        <span>Fullstack</span>
+                    </div>
+                </div>
+
+                <!-- TAHAP 01: System Design -->
+                <div class="relative z-10 flex items-center gap-8 md:gap-10 shrink-0">
+                    <div
+                        data-stage-card={stageDesign.id}
+                        style={`--reveal-delay: ${delays.design.card}ms;`}
+                        class="flow-node w-36 md:w-44 p-3 md:p-3.5 rounded-md bg-white border border-dashed border-charcoal-300 md:hover:border-solid md:hover:border-azure-500 shadow-2xs transition-colors duration-200 shrink-0 md:cursor-pointer"
+                    >
+                        <span class="inline-block px-1.5 py-0.5 rounded bg-azure-500/10 text-azure-600 font-mono text-[10px] font-semibold mb-1">
+                            {stageDesign.code}
+                        </span>
+                        <h3 class="text-xs md:text-sm font-semibold text-primary leading-snug">
+                            {stageDesign.title}
+                        </h3>
+                    </div>
+
+                    <div class="flex flex-col items-stretch gap-2 shrink-0">
+                        {stageDesign.branches.map((branch, bIdx) => (
+                            <div
+                                data-stage-branch={stageDesign.id}
+                                data-branch-id={branch.id}
+                                style={`--reveal-delay: ${delays.design.branch + bIdx * 25}ms;`}
+                                class="flow-node flex items-center gap-2 px-3 py-1.5 bg-white border border-dashed border-charcoal-300 md:hover:border-solid md:hover:border-azure-500 rounded-md text-xs font-medium text-primary shadow-2xs transition-colors duration-200 whitespace-nowrap md:cursor-pointer"
+                            >
+                                <span
+                                    class:list={[
+                                        "w-1.5 h-1.5 rotate-45 shrink-0",
+                                        branch.dot,
+                                    ]}
+                                />
+                                <span>{branch.label}</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    <span
+                        data-stage-gate={stageDesign.id}
+                        style={`--reveal-delay: ${delays.design.gate}ms;`}
+                        aria-label={`Checkpoint ${stageDesign.title}`}
+                        class="flow-gate inline-block w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20 shrink-0 md:cursor-pointer"
+                    ></span>
+                </div>
+
+                <!-- TAHAP 02 & 03 PARALEL (SATU POSISI HORIZONTAL / SETARA): Frontend & Backend -->
+                <div class="relative z-10 flex flex-col gap-7 shrink-0">
+                    {[stageFrontend, stageBackend].map((stage) => (
+                        <div class="flex items-center justify-between gap-8 md:gap-10">
+                            <div
+                                data-stage-card={stage.id}
+                                style={`--reveal-delay: ${delays.parallel.card}ms;`}
+                                class="flow-node w-36 md:w-44 p-3 md:p-3.5 rounded-md bg-white border border-dashed border-charcoal-300 md:hover:border-solid md:hover:border-azure-500 shadow-2xs transition-colors duration-200 shrink-0 md:cursor-pointer"
+                            >
+                                <span class="inline-block px-1.5 py-0.5 rounded bg-azure-500/10 text-azure-600 font-mono text-[10px] font-semibold mb-1">
+                                    {stage.code}
+                                </span>
+                                <h3 class="text-xs md:text-sm font-semibold text-primary leading-snug">
+                                    {stage.title}
+                                </h3>
+                            </div>
+
+                            <div class="flex flex-col items-stretch gap-2 shrink-0">
+                                {stage.branches.map((branch, bIdx) => (
+                                    <div
+                                        data-stage-branch={stage.id}
+                                        data-branch-id={branch.id}
+                                        style={`--reveal-delay: ${delays.parallel.branch + bIdx * 25}ms;`}
+                                        class="flow-node flex items-center gap-2 px-3 py-1.5 bg-white border border-dashed border-charcoal-300 md:hover:border-solid md:hover:border-azure-500 rounded-md text-xs font-medium text-primary shadow-2xs transition-colors duration-200 whitespace-nowrap md:cursor-pointer"
+                                    >
+                                        <span
+                                            class:list={[
+                                                "w-1.5 h-1.5 rotate-45 shrink-0",
+                                                branch.dot,
+                                            ]}
+                                        />
+                                        <span>{branch.label}</span>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <span
+                                data-stage-gate={stage.id}
+                                style={`--reveal-delay: ${delays.parallel.gate}ms;`}
+                                aria-label={`Checkpoint ${stage.title}`}
+                                class="flow-gate inline-block w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20 shrink-0 md:cursor-pointer"
+                            />
+                        </div>
+                    ))}
+                </div>
+
+                <!-- TAHAP 04: Development (2 Tingkat Cabang) -->
+                <div class="relative z-10 flex items-center gap-8 md:gap-10 shrink-0">
+                    <div
+                        data-stage-card={stageDevelopment.id}
+                        style={`--reveal-delay: ${delays.dev.card}ms;`}
+                        class="flow-node w-36 md:w-44 p-3 md:p-3.5 rounded-md bg-white border border-dashed border-charcoal-300 md:hover:border-solid md:hover:border-azure-500 shadow-2xs transition-colors duration-200 shrink-0 md:cursor-pointer"
+                    >
+                        <span class="inline-block px-1.5 py-0.5 rounded bg-azure-500/10 text-azure-600 font-mono text-[10px] font-semibold mb-1">
+                            {stageDevelopment.code}
+                        </span>
+                        <h3 class="text-xs md:text-sm font-semibold text-primary leading-snug">
+                            {stageDevelopment.title}
+                        </h3>
+                    </div>
+
+                    <div class="inline-grid grid-cols-[auto_auto] gap-x-8 md:gap-x-10 gap-y-2 items-center shrink-0">
+                        {stageDevelopment.branches.map((branch, bIdx) => (
+                            <>
+                                <div
+                                    data-stage-branch={stageDevelopment.id}
+                                    data-branch-id={branch.id}
+                                    style={`--reveal-delay: ${delays.dev.branch + bIdx * 25}ms; grid-column: 1; grid-row: ${bIdx + 1};`}
+                                    class="flow-node flex items-center gap-2 px-3 py-1.5 bg-white border border-dashed border-charcoal-300 md:hover:border-solid md:hover:border-azure-500 rounded-md text-xs font-medium text-primary shadow-2xs transition-colors duration-200 whitespace-nowrap md:cursor-pointer"
+                                >
+                                    <span
+                                        class:list={[
+                                            "w-1.5 h-1.5 rotate-45 shrink-0",
+                                            branch.dot,
+                                        ]}
+                                    />
+                                    <span>{branch.label}</span>
+                                </div>
+
+                                {branch.subNodes && (
+                                    <div
+                                        style={`grid-column: 2; grid-row: ${bIdx + 1};`}
+                                        class="flex flex-col items-stretch gap-2"
+                                    >
+                                        {branch.subNodes.map((sub, subIdx) => (
+                                            <div
+                                                data-stage-sub={
+                                                    stageDevelopment.id
+                                                }
+                                                data-branch-id={branch.id}
+                                                data-sub-id={sub.id}
+                                                style={`--reveal-delay: ${delays.dev.sub + subIdx * 25}ms;`}
+                                                class="flow-node flex items-center gap-2 px-3 py-1.5 bg-white border border-dashed border-charcoal-300 md:hover:border-solid md:hover:border-azure-500 rounded-md text-xs font-medium text-primary shadow-2xs transition-colors duration-200 whitespace-nowrap md:cursor-pointer"
+                                            >
+                                                <span
+                                                    class:list={[
+                                                        "w-1.5 h-1.5 rotate-45 shrink-0",
+                                                        sub.dot,
+                                                    ]}
+                                                />
+                                                <span>{sub.label}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </>
+                        ))}
+                    </div>
+
+                    <span
+                        data-stage-gate={stageDevelopment.id}
+                        style={`--reveal-delay: ${delays.dev.gate}ms;`}
+                        aria-label={`Checkpoint ${stageDevelopment.title}`}
+                        class="flow-gate inline-block w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20 shrink-0 md:cursor-pointer"
+                    ></span>
+                </div>
+
+                <!-- TAHAP 05, 06, 07: Unit Testing -> Build -> Deploy (Live) -->
+                <!-- TAHAP 05 & 06 PARALEL: Unit Testing & Build -->
+                <div class="relative z-10 flex flex-col gap-7 shrink-0">
+                    {[stageTesting, stageBuild].map((stage) => (
+                        <div class="flex items-center justify-between gap-8 md:gap-10">
+                            <div
+                                data-stage-card={stage.id}
+                                style={`--reveal-delay: ${delays.parallelQA.card}ms;`}
+                                class="flow-node w-36 md:w-44 p-3 md:p-3.5 rounded-md bg-white border border-dashed border-charcoal-300 md:hover:border-solid md:hover:border-azure-500 shadow-2xs transition-colors duration-200 shrink-0 md:cursor-pointer"
+                            >
+                                <span class="inline-block px-1.5 py-0.5 rounded bg-azure-500/10 text-azure-600 font-mono text-[10px] font-semibold mb-1">
+                                    {stage.code}
+                                </span>
+                                <h3 class="text-xs md:text-sm font-semibold text-primary leading-snug">
+                                    {stage.title}
+                                </h3>
+                            </div>
+
+                            <div class="flex flex-col items-stretch gap-2 shrink-0">
+                                {stage.branches.map((branch, bIdx) => (
+                                    <div
+                                        data-stage-branch={stage.id}
+                                        data-branch-id={branch.id}
+                                        style={`--reveal-delay: ${delays.parallelQA.branch + bIdx * 25}ms;`}
+                                        class="flow-node flex items-center gap-2 px-3 py-1.5 bg-white border border-dashed border-charcoal-300 md:hover:border-solid md:hover:border-azure-500 rounded-md text-xs font-medium text-primary shadow-2xs transition-colors duration-200 whitespace-nowrap md:cursor-pointer"
+                                    >
+                                        <span
+                                            class:list={[
+                                                "w-1.5 h-1.5 rotate-45 shrink-0",
+                                                branch.dot,
+                                            ]}
+                                        />
+                                        <span>{branch.label}</span>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <span
+                                data-stage-gate={stage.id}
+                                style={`--reveal-delay: ${delays.parallelQA.gate}ms;`}
+                                aria-label={`Checkpoint ${stage.title}`}
+                                class="flow-gate inline-block w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20 shrink-0 md:cursor-pointer"
+                            />
+                        </div>
+                    ))}
+                </div>
+
+                <!-- TAHAP 07: Deploy (Live) -->
+                <div class="relative z-10 flex items-center gap-8 md:gap-10 shrink-0">
+                    <div
+                        data-stage-card={stageDeploy.id}
+                        style={`--reveal-delay: ${delays.deploy.card}ms;`}
+                        class="flow-node w-36 md:w-44 p-3 md:p-3.5 rounded-md bg-white border border-dashed border-charcoal-300 md:hover:border-solid md:hover:border-azure-500 shadow-2xs transition-colors duration-200 shrink-0 md:cursor-pointer"
+                    >
+                        <span class="inline-block px-1.5 py-0.5 rounded bg-azure-500/10 text-azure-600 font-mono text-[10px] font-semibold mb-1">
+                            {stageDeploy.code}
+                        </span>
+                        <h3 class="text-xs md:text-sm font-semibold text-primary leading-snug">
+                            {stageDeploy.title}
+                        </h3>
+                    </div>
+
+                    <div class="flex flex-col items-stretch gap-2 shrink-0">
+                        {stageDeploy.branches.map((branch, bIdx) => (
+                            <div
+                                data-stage-branch={stageDeploy.id}
+                                data-branch-id={branch.id}
+                                style={`--reveal-delay: ${delays.deploy.branch + bIdx * 25}ms;`}
+                                class="flow-node flex items-center gap-2 px-3 py-1.5 bg-white border border-dashed border-charcoal-300 md:hover:border-solid md:hover:border-azure-500 rounded-md text-xs font-medium text-primary shadow-2xs transition-colors duration-200 whitespace-nowrap md:cursor-pointer"
+                            >
+                                <span
+                                    class:list={[
+                                        "w-1.5 h-1.5 rotate-45 shrink-0",
+                                        branch.dot,
+                                    ]}
+                                />
+                                <span>{branch.label}</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div class="relative flex items-center gap-2.5 shrink-0">
+                        <span
+                            data-stage-gate={stageDeploy.id}
+                            style={`--reveal-delay: ${delays.deploy.gate}ms;`}
+                            aria-label={`${stageDeploy.title} ${stageDeploy.finalLabel}`}
+                            class="flow-gate inline-block w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20 shrink-0 md:cursor-pointer"
                         />
-                    </svg>
-                </button>
+                        <span
+                            style={`--reveal-delay: ${delays.deploy.live}ms;`}
+                            class="flow-node px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 border border-emerald-500/30 font-mono text-[10px] font-semibold uppercase tracking-wider whitespace-nowrap"
+                        >
+                            {stageDeploy.finalLabel}
+                        </span>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Layout Utama: Showroom Hitam (Kiri) + Grid Queue 2 Baris (Kanan) -->
-        <div class="flex flex-col lg:flex-row items-start gap-6">
-            <!-- SHOWROOM HITAM (Onquery Stage) -->
-            <div
-                id="skill-showroom"
-                data-nav-bg="dark"
-                class="group relative w-full sm:w-64 lg:w-[340px] h-[340px] shrink-0 rounded-3xl bg-[#050507] flex flex-col items-center justify-center p-8 shadow-md overflow-hidden select-none"
-            >
-                <!-- Glow Azure Halus di Belakang Logo -->
-                <div class="absolute w-36 h-36 rounded-full bg-azure-500/15 blur-2xl pointer-events-none transition-opacity duration-300 group-hover:opacity-100 opacity-70"></div>
-
-                <!-- Logo Utama yang Sedang Tampil di Showroom -->
-                <img
-                    id="showroom-icon"
-                    src={skillsData[0].icon}
-                    alt={skillsData[0].name}
-                    class="relative z-10 w-32 h-32 object-contain drop-shadow-lg"
-                />
-
-                <!-- Badge Nama & Kategori di Bawah Showroom -->
-                <div class="relative z-10 mt-5 text-center">
-                    <p
-                        id="showroom-name"
-                        class="text-sm font-semibold text-white tracking-wide"
-                    >
-                        {skillsData[0].name}
-                    </p>
-                    <span
-                        id="showroom-category"
-                        class="inline-block mt-1 text-[11px] font-medium text-azure-400"
-                    >
-                        {skillsData[0].category}
-                    </span>
-                </div>
-            </div>
-
-            <!-- ANTREAN ICON (Datang dari Kanan ke Kiri dengan Pola Serpentine 2 Baris) -->
-            <div class="w-full overflow-x-auto pb-4 no-scrollbar">
-                <div
-                    id="skills-queue-grid"
-                    class="grid grid-rows-2 grid-flow-col auto-cols-[118px] sm:auto-cols-[126px] gap-4"
-                >
-                    <!-- Di-render dinamis lewat script agar urutan zig-zag & animasi kanan->kiri presisi -->
-                </div>
-            </div>
+        <div class="mt-8 flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-secondary select-none">
+            <ChevronLeft class="w-4 h-4 text-azure-500 animate-nudge-left" />
+            <span>Slide Away</span>
+            <ChevronRight class="w-4 h-4 text-azure-500 animate-nudge-right" />
         </div>
     </div>
 </section>
 
-<!-- Data JSON untuk Client Script -->
-<script
-    id="skills-json"
-    type="application/json"
-    set:html={JSON.stringify(skillsData)}
-/>
-<script>
-    import gsap from "gsap";
-
-    interface SkillItem {
-        id: string;
-        name: string;
-        category: string;
-        icon: string;
-    }
-
-    function initSkillsShowroom() {
-        const rawDataEl = document.getElementById("skills-json");
-        const gridEl = document.getElementById("skills-queue-grid");
-        const showroomIcon = document.getElementById(
-            "showroom-icon",
-        ) as HTMLImageElement | null;
-        const showroomName = document.getElementById("showroom-name");
-        const showroomCat = document.getElementById("showroom-category");
-        const nextBtn = document.getElementById("skill-next-btn");
-        const filterBtns =
-            document.querySelectorAll<HTMLButtonElement>(".filter-btn");
-
-        if (
-            !rawDataEl ||
-            !gridEl ||
-            !showroomIcon ||
-            !showroomName ||
-            !showroomCat
-        )
-            return;
-
-        const allSkills: SkillItem[] = JSON.parse(
-            rawDataEl.textContent || "[]",
-        );
-        let activeCategory = "All Skills";
-        let currentList: SkillItem[] = [...allSkills];
-        let autoPlayTimer: number | undefined;
-
-        function updateShowroom(skill: SkillItem, animate = true) {
-            if (!showroomIcon || !showroomName || !showroomCat) return;
-
-            if (!animate) {
-                showroomIcon.src = skill.icon;
-                showroomIcon.alt = skill.name;
-                showroomName.textContent = skill.name;
-                showroomCat.textContent = skill.category;
-                return;
-            }
-
-            gsap.to([showroomIcon, showroomName, showroomCat], {
-                x: -24,
-                opacity: 0,
-                duration: 0.18,
-                ease: "power2.in",
-                onComplete: () => {
-                    showroomIcon.src = skill.icon;
-                    showroomIcon.alt = skill.name;
-                    showroomName.textContent = skill.name;
-                    showroomCat.textContent = skill.category;
-
-                    gsap.fromTo(
-                        [showroomIcon, showroomName, showroomCat],
-                        { x: 32, opacity: 0, scale: 0.92 },
-                        {
-                            x: 0,
-                            opacity: 1,
-                            scale: 1,
-                            duration: 0.35,
-                            ease: "back.out(1.5)",
-                        },
-                    );
-                },
-            });
-        }
-
-        function renderQueue(animateEntrance = true) {
-            if (!gridEl) return;
-            gridEl.innerHTML = "";
-
-            if (currentList.length === 0) return;
-
-            const activeSkill = currentList[0];
-            const queueSkills = currentList.slice(1);
-
-            updateShowroom(activeSkill, animateEntrance);
-
-            queueSkills.forEach((skill, idx) => {
-                const card = document.createElement("button");
-                card.type = "button";
-                card.title = `${skill.name} (${skill.category})`;
-                card.className =
-                    "skill-tile group relative w-[118px] h-[118px] sm:w-[126px] sm:h-[126px] rounded-2xl bg-white hover:bg-surface/60 border border-subtle hover:border-azure-400 flex flex-col items-center justify-center p-5 transition-colors duration-200 cursor-pointer shadow-2xs";
-
-                if (idx === 0 && queueSkills.length >= 4) {
-                    card.style.gridColumn = "1";
-                    card.style.gridRow = "1";
-                }
-
-                card.innerHTML = `
-          <img
-            src="${skill.icon}"
-            alt="${skill.name}"
-            class="w-12 h-12 sm:w-14 sm:h-14 object-contain transition-transform duration-300 group-hover:scale-110"
-            loading="lazy"
-          />
-          <span class="mt-2 text-[11px] font-medium text-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-200 truncate max-w-full">
-            ${skill.name}
-          </span>
-        `;
-
-                card.addEventListener("click", () => {
-                    const targetIndex = currentList.findIndex(
-                        (s) => s.id === skill.id,
-                    );
-                    if (targetIndex > 0) {
-                        const rotated = [
-                            ...currentList.slice(targetIndex),
-                            ...currentList.slice(0, targetIndex),
-                        ];
-                        currentList = rotated;
-                        renderQueue(true);
-                        resetAutoPlay();
-                    }
-                });
-
-                gridEl.appendChild(card);
-            });
-
-            if (animateEntrance) {
-                gsap.fromTo(
-                    ".skill-tile",
-                    { x: 65, opacity: 0 },
-                    {
-                        x: 0,
-                        opacity: 1,
-                        duration: 0.45,
-                        stagger: 0.035,
-                        ease: "power3.out",
-                        clearProps: "transform",
-                    },
-                );
-            }
-        }
-
-        function stepNext() {
-            if (currentList.length <= 1) return;
-            const [first, ...rest] = currentList;
-            currentList = [...rest, first];
-            renderQueue(true);
-        }
-
-        function resetAutoPlay() {
-            if (autoPlayTimer) window.clearInterval(autoPlayTimer);
-            autoPlayTimer = window.setInterval(stepNext, 3500);
-        }
-
-        filterBtns.forEach((btn) => {
-            btn.addEventListener("click", () => {
-                const selected =
-                    btn.getAttribute("data-category") || "All Skills";
-                if (selected === activeCategory) return;
-                activeCategory = selected;
-
-                filterBtns.forEach((b) => {
-                    const isMatch =
-                        b.getAttribute("data-category") === activeCategory;
-                    b.className = isMatch
-                        ? "filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer bg-white text-azure-500 shadow-xs border border-subtle"
-                        : "filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer text-secondary hover:text-primary border border-subtle/10";
-                });
-
-                currentList =
-                    activeCategory === "All Skills"
-                        ? [...allSkills]
-                        : allSkills.filter(
-                              (s) => s.category === activeCategory,
-                          );
-
-                renderQueue(true);
-                resetAutoPlay();
-            });
-        });
-
-        nextBtn?.addEventListener("click", () => {
-            stepNext();
-            resetAutoPlay();
-        });
-
-        const sectionEl = document.getElementById("skills");
-        sectionEl?.addEventListener("mouseenter", () => {
-            if (autoPlayTimer) window.clearInterval(autoPlayTimer);
-        });
-        sectionEl?.addEventListener("mouseleave", resetAutoPlay);
-
-        renderQueue(true);
-        resetAutoPlay();
-    }
-
-    initSkillsShowroom();
-    document.addEventListener("astro:after-swap", initSkillsShowroom);
-</script>
-
 <style>
+    @keyframes nudgeLeft {
+        0%,
+        100% {
+            transform: translate3d(0, 0, 0);
+            opacity: 0.6;
+        }
+        50% {
+            transform: translate3d(-4px, 0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes nudgeRight {
+        0%,
+        100% {
+            transform: translate3d(0, 0, 0);
+            opacity: 0.6;
+        }
+        50% {
+            transform: translate3d(4px, 0, 0);
+            opacity: 1;
+        }
+    }
+
+    .animate-nudge-left {
+        animation: nudgeLeft 1.4s ease-in-out infinite;
+    }
+
+    .animate-nudge-right {
+        animation: nudgeRight 1.4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .animate-nudge-left,
+        .animate-nudge-right {
+            animation: none;
+            opacity: 1;
+        }
+    }
+
     .no-scrollbar::-webkit-scrollbar {
         display: none;
     }
@@ -328,4 +360,793 @@ const categories = ["All Skills", "Frontend", "Backend", "Database", "Tools"];
         -ms-overflow-style: none;
         scrollbar-width: none;
     }
+
+    @keyframes flowNodeReveal {
+        from {
+            opacity: 0;
+            transform: translate3d(-16px, 0, 0);
+        }
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    }
+
+    @keyframes flowGateReveal {
+        from {
+            opacity: 0;
+            transform: translate3d(-10px, 0, 0) scale(0.5);
+        }
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+    }
+
+    .flow-board:not(.is-revealed) .flow-node,
+    .flow-board:not(.is-revealed) .flow-gate {
+        opacity: 0;
+    }
+
+    .flow-board.is-revealed .flow-node {
+        animation: flowNodeReveal 320ms cubic-bezier(0.22, 1, 0.36, 1)
+            var(--reveal-delay, 0ms) both;
+    }
+
+    .flow-board.is-revealed .flow-gate {
+        animation: flowGateReveal 260ms cubic-bezier(0.22, 1, 0.36, 1)
+            var(--reveal-delay, 0ms) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .flow-board:not(.is-revealed) .flow-node,
+        .flow-board:not(.is-revealed) .flow-gate {
+            opacity: 1;
+        }
+
+        .flow-board.is-revealed .flow-node,
+        .flow-board.is-revealed .flow-gate {
+            animation: none;
+            opacity: 1;
+            transform: none;
+        }
+    }
 </style>
+
+<script>
+    interface UnifiedFlowController {
+        cleanup: () => void;
+    }
+
+    interface CachedRect {
+        left: number;
+        right: number;
+        top: number;
+        bottom: number;
+        cx: number;
+        cy: number;
+    }
+
+    interface FlowEdgeMeta {
+        kind:
+            | "root-stage"
+            | "split-parallel"
+            | "fan-out"
+            | "sub-fan-out"
+            | "fan-in"
+            | "merge-parallel"
+            | "gate-bridge";
+        stageId: string;
+        targetStageId?: string;
+        branchId?: string;
+        subId?: string;
+        delayMs: number;
+        length: number;
+        pathEl: SVGPathElement;
+    }
+
+    let unifiedFlowController: UnifiedFlowController | null = null;
+
+    function initUnifiedFullstackFlow() {
+        unifiedFlowController?.cleanup();
+        unifiedFlowController = null;
+
+        const section = document.getElementById("skills");
+        const board = document.getElementById("skills-flow-board");
+        const canvas = board?.querySelector<HTMLElement>(".tree-canvas");
+        const svg = document.getElementById(
+            "unified-tree-lines",
+        ) as SVGSVGElement | null;
+
+        if (!section || !board || !canvas || !svg) return;
+
+        const DESKTOP_BP_PX = 768;
+        const reducedMotionMq = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        );
+
+        let prefersReducedMotion = reducedMotionMq.matches;
+        let isRevealed = false;
+        let disposed = false;
+        let rafId = 0;
+        let edges: FlowEdgeMeta[] = [];
+
+        const isDesktop = () => window.innerWidth >= DESKTOP_BP_PX;
+
+        const rootEl = canvas.querySelector<HTMLElement>("[data-tree-root]");
+        const stageCards = Array.from(
+            canvas.querySelectorAll<HTMLElement>("[data-stage-card]"),
+        );
+        const stageGates = Array.from(
+            canvas.querySelectorAll<HTMLElement>("[data-stage-gate]"),
+        );
+        const branchEls = Array.from(
+            canvas.querySelectorAll<HTMLElement>("[data-stage-branch]"),
+        );
+        const subEls = Array.from(
+            canvas.querySelectorAll<HTMLElement>("[data-stage-sub]"),
+        );
+
+        if (!rootEl || !stageCards.length || !stageGates.length) return;
+
+        const cardByStage = new Map<string, HTMLElement>();
+        stageCards.forEach((el) => {
+            const id = el.dataset.stageCard;
+            if (id) cardByStage.set(id, el);
+        });
+
+        const gateByStage = new Map<string, HTMLElement>();
+        stageGates.forEach((el) => {
+            const id = el.dataset.stageGate;
+            if (id) gateByStage.set(id, el);
+        });
+
+        const setHighlight = (
+            matcher: ((edge: FlowEdgeMeta) => boolean) | null,
+        ) => {
+            if (!edges.length) return;
+
+            for (const edge of edges) {
+                if (!matcher) {
+                    edge.pathEl.setAttribute("stroke", "#A3A3A3");
+                    edge.pathEl.setAttribute("stroke-width", "1.5");
+                    edge.pathEl.style.opacity = "1";
+                } else if (matcher(edge)) {
+                    edge.pathEl.setAttribute("stroke", "#007FFF");
+                    edge.pathEl.setAttribute("stroke-width", "2");
+                    edge.pathEl.style.opacity = "1";
+                } else {
+                    edge.pathEl.setAttribute("stroke", "#A3A3A3");
+                    edge.pathEl.setAttribute("stroke-width", "1.5");
+                    edge.pathEl.style.opacity = "0.25";
+                }
+            }
+        };
+
+        const buildOrthogonalPath = (
+            x1: number,
+            y1: number,
+            x2: number,
+            y2: number,
+            busX: number,
+        ): string => {
+            if (Math.abs(y1 - y2) < 0.5) {
+                return `M ${x1} ${y1} L ${x2} ${y2}`;
+            }
+
+            const r = Math.max(
+                0,
+                Math.min(
+                    8,
+                    Math.abs(y2 - y1) / 2,
+                    Math.abs(busX - x1),
+                    Math.abs(x2 - busX),
+                ),
+            );
+            const dirY = y2 > y1 ? 1 : -1;
+
+            return [
+                `M ${x1} ${y1}`,
+                `L ${busX - r} ${y1}`,
+                `Q ${busX} ${y1} ${busX} ${y1 + dirY * r}`,
+                `L ${busX} ${y2 - dirY * r}`,
+                `Q ${busX} ${y2} ${busX + r} ${y2}`,
+                `L ${x2} ${y2}`,
+            ].join(" ");
+        };
+
+        const revealEdgesNow = () => {
+            if (!edges.length) return;
+            for (const edge of edges) {
+                if (prefersReducedMotion) {
+                    edge.pathEl.style.transition =
+                        "stroke 180ms ease, stroke-width 180ms ease, opacity 180ms ease";
+                    edge.pathEl.style.strokeDashoffset = "0";
+                } else {
+                    edge.pathEl.style.transition = [
+                        `stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1) ${edge.delayMs}ms`,
+                        "stroke 180ms ease",
+                        "stroke-width 180ms ease",
+                        "opacity 180ms ease",
+                    ].join(", ");
+                    edge.pathEl.style.strokeDashoffset = "0";
+                }
+            }
+        };
+
+        const drawUnifiedTreeLines = (animateReveal: boolean) => {
+            // 1. READ PASS TUNGGAL: Cache getBoundingClientRect() sekali per render
+            const canvasRect = canvas.getBoundingClientRect();
+            if (canvasRect.width === 0 || canvasRect.height === 0) return;
+
+            const rectCache = new Map<HTMLElement, CachedRect>();
+            const toCached = (el: HTMLElement): CachedRect => {
+                const r = el.getBoundingClientRect();
+                return {
+                    left: r.left - canvasRect.left,
+                    right: r.right - canvasRect.left,
+                    top: r.top - canvasRect.top,
+                    bottom: r.bottom - canvasRect.top,
+                    cx: r.left + r.width / 2 - canvasRect.left,
+                    cy: r.top + r.height / 2 - canvasRect.top,
+                };
+            };
+
+            rectCache.set(rootEl, toCached(rootEl));
+            stageCards.forEach((el) => rectCache.set(el, toCached(el)));
+            stageGates.forEach((el) => rectCache.set(el, toCached(el)));
+            branchEls.forEach((el) => rectCache.set(el, toCached(el)));
+            subEls.forEach((el) => rectCache.set(el, toCached(el)));
+
+            // 2. COMPUTE PASS: Buat seluruh <path> di memori
+            const svgNS = svg.namespaceURI!;
+            const fragment = document.createDocumentFragment();
+            const nextEdges: FlowEdgeMeta[] = [];
+
+            const addEdge = (
+                d: string,
+                meta: Omit<FlowEdgeMeta, "pathEl" | "length">,
+            ) => {
+                const pathEl = document.createElementNS(
+                    svgNS,
+                    "path",
+                ) as SVGPathElement;
+                pathEl.setAttribute("d", d);
+                pathEl.setAttribute("fill", "none");
+                pathEl.setAttribute("stroke", "#A3A3A3");
+                pathEl.setAttribute("stroke-width", "1.5");
+                pathEl.setAttribute("stroke-linecap", "butt");
+                pathEl.setAttribute("stroke-linejoin", "round");
+
+                fragment.appendChild(pathEl);
+                nextEdges.push({ ...meta, length: 0, pathEl });
+            };
+
+            const drawStageInternals = (
+                stageId: string,
+                stageBaseDelay: number,
+            ) => {
+                const cardEl = cardByStage.get(stageId);
+                const gateEl = gateByStage.get(stageId);
+                if (!cardEl || !gateEl) return;
+
+                const cardRect = rectCache.get(cardEl)!;
+                const gateRect = rectCache.get(gateEl)!;
+
+                const stageBranches = branchEls.filter(
+                    (el) => el.dataset.stageBranch === stageId,
+                );
+                if (!stageBranches.length) return;
+
+                const firstBranchRect = rectCache.get(stageBranches[0])!;
+                const fanOutBusX =
+                    cardRect.right +
+                    (firstBranchRect.left - cardRect.right) * 0.5;
+
+                const fanInSources: Array<{
+                    rect: CachedRect;
+                    branchId: string;
+                    subId?: string;
+                }> = [];
+
+                let hasSub = false;
+
+                stageBranches.forEach((branchEl, bIdx) => {
+                    const branchId = branchEl.dataset.branchId || "";
+                    const branchRect = rectCache.get(branchEl)!;
+
+                    // Fan-out: Kartu Tahap -> Item
+                    addEdge(
+                        buildOrthogonalPath(
+                            cardRect.right,
+                            cardRect.cy,
+                            branchRect.left,
+                            branchRect.cy,
+                            fanOutBusX,
+                        ),
+                        {
+                            kind: "fan-out",
+                            stageId,
+                            branchId,
+                            delayMs: stageBaseDelay + 55 + bIdx * 20,
+                        },
+                    );
+
+                    const branchSubs = subEls.filter(
+                        (el) =>
+                            el.dataset.stageSub === stageId &&
+                            el.dataset.branchId === branchId,
+                    );
+
+                    if (branchSubs.length) {
+                        hasSub = true;
+                        const firstSubRect = rectCache.get(branchSubs[0])!;
+                        const subBusX =
+                            branchRect.right +
+                            (firstSubRect.left - branchRect.right) * 0.5;
+
+                        branchSubs.forEach((subEl, subIdx) => {
+                            const subId = subEl.dataset.subId || "";
+                            const subRect = rectCache.get(subEl)!;
+
+                            addEdge(
+                                buildOrthogonalPath(
+                                    branchRect.right,
+                                    branchRect.cy,
+                                    subRect.left,
+                                    subRect.cy,
+                                    subBusX,
+                                ),
+                                {
+                                    kind: "sub-fan-out",
+                                    stageId,
+                                    branchId,
+                                    subId,
+                                    delayMs: stageBaseDelay + 150 + subIdx * 20,
+                                },
+                            );
+
+                            fanInSources.push({
+                                rect: subRect,
+                                branchId,
+                                subId,
+                            });
+                        });
+                    } else {
+                        fanInSources.push({ rect: branchRect, branchId });
+                    }
+                });
+
+                const maxSourceRight = Math.max(
+                    ...fanInSources.map((src) => src.rect.right),
+                );
+                const fanInBusX =
+                    maxSourceRight + (gateRect.cx - maxSourceRight) * 0.5;
+                const fanInDelay = hasSub
+                    ? stageBaseDelay + 270
+                    : stageBaseDelay + 170;
+
+                fanInSources.forEach((src) => {
+                    addEdge(
+                        buildOrthogonalPath(
+                            src.rect.right,
+                            src.rect.cy,
+                            gateRect.cx,
+                            gateRect.cy,
+                            fanInBusX,
+                        ),
+                        {
+                            kind: "fan-in",
+                            stageId,
+                            branchId: src.branchId,
+                            subId: src.subId,
+                            delayMs: fanInDelay,
+                        },
+                    );
+                });
+            };
+
+            // Akar: Fullstack -> 01 System Design
+            const rootRect = rectCache.get(rootEl)!;
+            const designCardRect = rectCache.get(cardByStage.get("design")!)!;
+            addEdge(
+                buildOrthogonalPath(
+                    rootRect.right,
+                    rootRect.cy,
+                    designCardRect.left,
+                    designCardRect.cy,
+                    rootRect.right +
+                        (designCardRect.left - rootRect.right) * 0.5,
+                ),
+                { kind: "root-stage", stageId: "design", delayMs: 60 },
+            );
+
+            // Cabang internal 01 System Design
+            drawStageInternals("design", 120);
+
+            // Split paralel: Gate 01 -> 02 Frontend & 03 Backend (satu posisi sejajar)
+            const designGateRect = rectCache.get(gateByStage.get("design")!)!;
+            const feCardRect = rectCache.get(cardByStage.get("frontend")!)!;
+            const beCardRect = rectCache.get(cardByStage.get("backend")!)!;
+            const splitBusX =
+                designGateRect.cx + (feCardRect.left - designGateRect.cx) * 0.5;
+
+            addEdge(
+                buildOrthogonalPath(
+                    designGateRect.cx,
+                    designGateRect.cy,
+                    feCardRect.left,
+                    feCardRect.cy,
+                    splitBusX,
+                ),
+                {
+                    kind: "split-parallel",
+                    stageId: "design",
+                    targetStageId: "frontend",
+                    delayMs: 360,
+                },
+            );
+            addEdge(
+                buildOrthogonalPath(
+                    designGateRect.cx,
+                    designGateRect.cy,
+                    beCardRect.left,
+                    beCardRect.cy,
+                    splitBusX,
+                ),
+                {
+                    kind: "split-parallel",
+                    stageId: "design",
+                    targetStageId: "backend",
+                    delayMs: 360,
+                },
+            );
+
+            // Cabang internal 02 Frontend & 03 Backend (paralel)
+            drawStageInternals("frontend", 420);
+            drawStageInternals("backend", 420);
+
+            // Merge paralel: Gate 02 & Gate 03 -> 04 Development
+            const feGateRect = rectCache.get(gateByStage.get("frontend")!)!;
+            const beGateRect = rectCache.get(gateByStage.get("backend")!)!;
+            const devCardRect = rectCache.get(cardByStage.get("development")!)!;
+            const mergeBusX =
+                feGateRect.cx + (devCardRect.left - feGateRect.cx) * 0.5;
+
+            addEdge(
+                buildOrthogonalPath(
+                    feGateRect.cx,
+                    feGateRect.cy,
+                    devCardRect.left,
+                    devCardRect.cy,
+                    mergeBusX,
+                ),
+                {
+                    kind: "merge-parallel",
+                    stageId: "frontend",
+                    targetStageId: "development",
+                    delayMs: 670,
+                },
+            );
+            addEdge(
+                buildOrthogonalPath(
+                    beGateRect.cx,
+                    beGateRect.cy,
+                    devCardRect.left,
+                    devCardRect.cy,
+                    mergeBusX,
+                ),
+                {
+                    kind: "merge-parallel",
+                    stageId: "backend",
+                    targetStageId: "development",
+                    delayMs: 670,
+                },
+            );
+
+            // Cabang internal 04 Development
+            drawStageInternals("development", 740);
+
+            // Jembatan lurus berurutan: 04 -> 05 -> 06 -> 07
+            const sequence: Array<{
+                from: string;
+                to: string;
+                bridgeDelay: number;
+                toBaseDelay: number;
+            }> = [
+                {
+                    from: "development",
+                    to: "testing",
+                    bridgeDelay: 1100,
+                    toBaseDelay: 1170,
+                },
+                {
+                    from: "testing",
+                    to: "build",
+                    bridgeDelay: 1410,
+                    toBaseDelay: 1470,
+                },
+                {
+                    from: "build",
+                    to: "deploy",
+                    bridgeDelay: 1710,
+                    toBaseDelay: 1770,
+                },
+            ];
+
+            sequence.forEach(({ from, to, bridgeDelay, toBaseDelay }) => {
+                // Split paralel: Gate 04 Development -> 05 Unit Testing & 06 Build
+                const devGateRect = rectCache.get(
+                    gateByStage.get("development")!,
+                )!;
+                const testCardRect = rectCache.get(
+                    cardByStage.get("testing")!,
+                )!;
+                const buildCardRect = rectCache.get(cardByStage.get("build")!)!;
+                const qaSplitBusX =
+                    devGateRect.cx + (testCardRect.left - devGateRect.cx) * 0.5;
+
+                addEdge(
+                    buildOrthogonalPath(
+                        devGateRect.cx,
+                        devGateRect.cy,
+                        testCardRect.left,
+                        testCardRect.cy,
+                        qaSplitBusX,
+                    ),
+                    {
+                        kind: "split-parallel",
+                        stageId: "development",
+                        targetStageId: "testing",
+                        delayMs: 1110,
+                    },
+                );
+                addEdge(
+                    buildOrthogonalPath(
+                        devGateRect.cx,
+                        devGateRect.cy,
+                        buildCardRect.left,
+                        buildCardRect.cy,
+                        qaSplitBusX,
+                    ),
+                    {
+                        kind: "split-parallel",
+                        stageId: "development",
+                        targetStageId: "build",
+                        delayMs: 1110,
+                    },
+                );
+
+                // Cabang internal 05 Unit Testing & 06 Build (paralel)
+                drawStageInternals("testing", 1170);
+                drawStageInternals("build", 1170);
+
+                // Merge paralel: Gate 05 & Gate 06 -> 07 Deploy
+                const testGateRect = rectCache.get(
+                    gateByStage.get("testing")!,
+                )!;
+                const buildGateRect = rectCache.get(gateByStage.get("build")!)!;
+                const deployCardRect = rectCache.get(
+                    cardByStage.get("deploy")!,
+                )!;
+                const qaMergeBusX =
+                    testGateRect.cx +
+                    (deployCardRect.left - testGateRect.cx) * 0.5;
+
+                addEdge(
+                    buildOrthogonalPath(
+                        testGateRect.cx,
+                        testGateRect.cy,
+                        deployCardRect.left,
+                        deployCardRect.cy,
+                        qaMergeBusX,
+                    ),
+                    {
+                        kind: "merge-parallel",
+                        stageId: "testing",
+                        targetStageId: "deploy",
+                        delayMs: 1430,
+                    },
+                );
+                addEdge(
+                    buildOrthogonalPath(
+                        buildGateRect.cx,
+                        buildGateRect.cy,
+                        deployCardRect.left,
+                        deployCardRect.cy,
+                        qaMergeBusX,
+                    ),
+                    {
+                        kind: "merge-parallel",
+                        stageId: "build",
+                        targetStageId: "deploy",
+                        delayMs: 1430,
+                    },
+                );
+
+                // Cabang internal 07 Deploy
+                drawStageInternals("deploy", 1490);
+            });
+
+            // 3. WRITE PASS: Pasang seluruh <path> ke SVG
+            svg.setAttribute("width", "100%");
+            svg.setAttribute("height", "100%");
+            svg.setAttribute(
+                "viewBox",
+                `0 0 ${canvasRect.width} ${canvasRect.height}`,
+            );
+            svg.replaceChildren(fragment);
+            edges = nextEdges;
+
+            // 4. READ & WRITE TERPISAH untuk stroke-dashoffset
+            const lengths = edges.map((e) => e.pathEl.getTotalLength());
+            edges.forEach((e, idx) => {
+                const len = lengths[idx];
+                e.length = len;
+                e.pathEl.style.strokeDasharray = `${len}`;
+                if (animateReveal && !prefersReducedMotion && !isRevealed) {
+                    e.pathEl.style.strokeDashoffset = `${len}`;
+                } else {
+                    e.pathEl.style.strokeDashoffset = "0";
+                    e.pathEl.style.transition =
+                        "stroke 180ms ease, stroke-width 180ms ease, opacity 180ms ease";
+                }
+            });
+
+            if (isRevealed) {
+                revealEdgesNow();
+            }
+        };
+
+        // Gambar garis setelah layout siap
+        rafId = window.requestAnimationFrame(() => {
+            if (!disposed) {
+                drawUnifiedTreeLines(!isRevealed);
+            }
+        });
+
+        // Scroll-Reveal sekali jalan dengan IntersectionObserver
+        const intersectionObserver = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.target === section && entry.isIntersecting) {
+                        isRevealed = true;
+                        board.classList.add("is-revealed");
+                        // Pastikan browser commit posisi dashoffset awal sebelum transisi ke 0
+                        svg.getBoundingClientRect();
+                        revealEdgesNow();
+                        intersectionObserver.disconnect();
+                        break;
+                    }
+                }
+            },
+            { threshold: 0.12 },
+        );
+        intersectionObserver.observe(section);
+
+        const resizeObserver = new ResizeObserver(() => {
+            if (!disposed) {
+                drawUnifiedTreeLines(!isRevealed);
+            }
+        });
+        resizeObserver.observe(canvas);
+
+        // Desktop-only Hover Highlight (#007FFF)
+        const hoverCleanups: Array<() => void> = [];
+        const bindHover = (
+            el: HTMLElement,
+            matcher: (edge: FlowEdgeMeta) => boolean,
+        ) => {
+            const onEnter = () => {
+                if (isDesktop()) setHighlight(matcher);
+            };
+            const onLeave = () => {
+                if (isDesktop()) setHighlight(null);
+            };
+            el.addEventListener("mouseenter", onEnter);
+            el.addEventListener("mouseleave", onLeave);
+            hoverCleanups.push(() => {
+                el.removeEventListener("mouseenter", onEnter);
+                el.removeEventListener("mouseleave", onLeave);
+            });
+        };
+
+        bindHover(rootEl, (edge) => edge.kind === "root-stage");
+
+        stageCards.forEach((cardEl) => {
+            const stageId = cardEl.dataset.stageCard || "";
+            bindHover(
+                cardEl,
+                (edge) =>
+                    edge.stageId === stageId || edge.targetStageId === stageId,
+            );
+        });
+
+        stageGates.forEach((gateEl) => {
+            const stageId = gateEl.dataset.stageGate || "";
+            bindHover(
+                gateEl,
+                (edge) =>
+                    edge.stageId === stageId &&
+                    (edge.kind === "fan-in" ||
+                        edge.kind === "split-parallel" ||
+                        edge.kind === "merge-parallel" ||
+                        edge.kind === "gate-bridge"),
+            );
+        });
+
+        branchEls.forEach((branchEl) => {
+            const stageId = branchEl.dataset.stageBranch || "";
+            const branchId = branchEl.dataset.branchId || "";
+            bindHover(
+                branchEl,
+                (edge) =>
+                    edge.targetStageId === stageId ||
+                    (edge.kind === "root-stage" && stageId === "design") ||
+                    (edge.stageId === stageId &&
+                        edge.branchId === branchId &&
+                        (edge.kind === "fan-out" ||
+                            edge.kind === "sub-fan-out" ||
+                            edge.kind === "fan-in")),
+            );
+        });
+
+        subEls.forEach((subEl) => {
+            const stageId = subEl.dataset.stageSub || "";
+            const branchId = subEl.dataset.branchId || "";
+            const subId = subEl.dataset.subId || "";
+            bindHover(
+                subEl,
+                (edge) =>
+                    edge.targetStageId === stageId ||
+                    (edge.stageId === stageId &&
+                        edge.branchId === branchId &&
+                        (edge.kind === "fan-out" ||
+                            ((edge.kind === "sub-fan-out" ||
+                                edge.kind === "fan-in") &&
+                                edge.subId === subId))),
+            );
+        });
+
+        const handleResize = () => {
+            if (!isDesktop()) {
+                setHighlight(null);
+            }
+        };
+        window.addEventListener("resize", handleResize, { passive: true });
+
+        const handleReducedMotion = (e: MediaQueryListEvent) => {
+            prefersReducedMotion = e.matches;
+            drawUnifiedTreeLines(!isRevealed);
+        };
+        reducedMotionMq.addEventListener("change", handleReducedMotion);
+
+        unifiedFlowController = {
+            cleanup: () => {
+                disposed = true;
+                if (rafId) {
+                    window.cancelAnimationFrame(rafId);
+                    rafId = 0;
+                }
+                intersectionObserver.disconnect();
+                resizeObserver.disconnect();
+                window.removeEventListener("resize", handleResize);
+                reducedMotionMq.removeEventListener(
+                    "change",
+                    handleReducedMotion,
+                );
+                hoverCleanups.forEach((fn) => fn());
+                edges = [];
+            },
+        };
+    }
+
+    const cleanupUnifiedFullstackFlow = () => {
+        unifiedFlowController?.cleanup();
+        unifiedFlowController = null;
+    };
+
+    initUnifiedFullstackFlow();
+    document.addEventListener("astro:before-swap", cleanupUnifiedFullstackFlow);
+    document.addEventListener("astro:after-swap", initUnifiedFullstackFlow);
+</script>

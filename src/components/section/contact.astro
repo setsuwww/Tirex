@@ -12,16 +12,14 @@ const contact_email = "setsuprojectonly@gmail.com";
     class="relative w-full py-24 md:py-32 bg-void-pure text-snow-pure overflow-hidden"
 >
     <!-- Full-section Interactive ASCII Ocean Canvas -->
-    <div class="flex flex-col md:flex-row md:items-center justify-center gap-4 mb-18">
-        <div>
-            <h2 class="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-snow-100 mt-2">
-                Let's{" "}
-                <span class="font-britney bg-clip-text text-transparent bg-linear-to-r from-azure-500 via-azure-300 to-azure-500">
-                    {" "}
-                    Connect{" "}
-                </span>
-            </h2>
-        </div>
+    <div class="flex flex-col md:flex-row md:items-center justify-center gap-4 mb-18 px-10 md:0">
+        <h2 class="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-snow-100 mt-2">
+            Let's{" "}
+            <span class="font-britney bg-clip-text text-transparent bg-linear-to-r from-azure-500 via-azure-300 to-azure-500">
+                {" "}
+                Connect{" "}
+            </span>
+        </h2>
     </div>
 
     <canvas
@@ -50,6 +48,7 @@ const contact_email = "setsuprojectonly@gmail.com";
                         src="/Moon-3.avif"
                         alt="Minimalist dark orbital horizon"
                         loading="lazy"
+                        decoding="async"
                         class="h-full w-full object-cover object-center opacity-85"
                     />
                     <div
@@ -227,6 +226,7 @@ const contact_email = "setsuprojectonly@gmail.com";
         base_alpha_min: 0.18,
         base_alpha_max: 0.56,
         speed: 0.0011,
+        max_dpr: 1.5,
     };
 
     interface ContactsController {
@@ -254,29 +254,17 @@ const contact_email = "setsuprojectonly@gmail.com";
         let rows = 0;
         let raf_id = 0;
         let disposed = false;
+        let is_in_viewport = false;
+        let is_page_visible = !document.hidden;
 
-        const resizeCanvas = () => {
-            const rect = section.getBoundingClientRect();
-            width = Math.max(1, rect.width);
-            height = Math.max(1, rect.height);
-
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            canvas.width = Math.floor(width * dpr);
-            canvas.height = Math.floor(height * dpr);
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-            cols = Math.ceil(width / ocean_config.cell_w) + 1;
-            rows = Math.ceil(height / ocean_config.cell_h) + 1;
-        };
-
-        resizeCanvas();
-        window.addEventListener("resize", resizeCanvas, { passive: true });
+        const reduced_motion_mq = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        );
+        let prefers_reduced_motion = reduced_motion_mq.matches;
 
         const ramp_len = ocean_config.ramp.length;
 
-        const drawFrame = (now_ms: number) => {
-            if (disposed) return;
-
+        const renderFrame = (now_ms: number) => {
             ctx.clearRect(0, 0, width, height);
             ctx.font =
                 "600 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
@@ -329,11 +317,95 @@ const contact_email = "setsuprojectonly@gmail.com";
                     ctx.fillText(glyph, x, y);
                 }
             }
-
-            raf_id = requestAnimationFrame(drawFrame);
         };
 
-        raf_id = requestAnimationFrame(drawFrame);
+        const stopLoop = () => {
+            if (raf_id) {
+                cancelAnimationFrame(raf_id);
+                raf_id = 0;
+            }
+        };
+
+        const drawLoop = (now_ms: number) => {
+            if (
+                disposed ||
+                prefers_reduced_motion ||
+                !is_in_viewport ||
+                !is_page_visible
+            ) {
+                raf_id = 0;
+                return;
+            }
+            renderFrame(now_ms);
+            raf_id = requestAnimationFrame(drawLoop);
+        };
+
+        const syncAnimationState = () => {
+            if (disposed) return;
+            if (prefers_reduced_motion) {
+                stopLoop();
+                renderFrame(0);
+                return;
+            }
+            if (is_in_viewport && is_page_visible) {
+                if (!raf_id) {
+                    raf_id = requestAnimationFrame(drawLoop);
+                }
+            } else {
+                stopLoop();
+            }
+        };
+
+        const resizeCanvas = () => {
+            const rect = section.getBoundingClientRect();
+            width = Math.max(1, rect.width);
+            height = Math.max(1, rect.height);
+
+            const dpr = Math.min(
+                window.devicePixelRatio || 1,
+                ocean_config.max_dpr,
+            );
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            cols = Math.ceil(width / ocean_config.cell_w) + 1;
+            rows = Math.ceil(height / ocean_config.cell_h) + 1;
+
+            if (prefers_reduced_motion) {
+                renderFrame(0);
+            }
+        };
+
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas, { passive: true });
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.target === section) {
+                        is_in_viewport = entry.isIntersecting;
+                        syncAnimationState();
+                    }
+                }
+            },
+            { threshold: 0.01 },
+        );
+        observer.observe(section);
+
+        const handleVisibilityChange = () => {
+            is_page_visible = !document.hidden;
+            syncAnimationState();
+        };
+        document.addEventListener("visibilitychange", handleVisibilityChange);
+
+        const handleReducedMotionChange = (e: MediaQueryListEvent) => {
+            prefers_reduced_motion = e.matches;
+            syncAnimationState();
+        };
+        reduced_motion_mq.addEventListener("change", handleReducedMotionChange);
+
+        syncAnimationState();
 
         const copy_btn = document.getElementById(
             "copy_email_btn",
@@ -377,8 +449,17 @@ const contact_email = "setsuprojectonly@gmail.com";
         contacts_controller = {
             cleanup: () => {
                 disposed = true;
-                if (raf_id) cancelAnimationFrame(raf_id);
+                stopLoop();
+                observer.disconnect();
                 window.removeEventListener("resize", resizeCanvas);
+                document.removeEventListener(
+                    "visibilitychange",
+                    handleVisibilityChange,
+                );
+                reduced_motion_mq.removeEventListener(
+                    "change",
+                    handleReducedMotionChange,
+                );
                 copy_btn?.removeEventListener("click", handleCopyEmail);
                 form?.removeEventListener("submit", handleSubmit);
             },

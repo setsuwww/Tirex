@@ -1,36 +1,45 @@
 ---
-import { experiences, hobbies, moonBgUrl } from "../../constants/about";
+import { Image } from "astro:assets";
+import { experiences, hobbies } from "../../constants/about.ts";
+import aboutBg from "../../assets/Moon-2.avif";
 ---
 
 <section id="about" data-nav-bg="light" class="w-full py-16 md:py-24">
-    <div class="max-w-9xl mx-auto px-6">
+    <div class="max-w-7xl mx-auto px-6">
         <!-- Grid 3 Kolom Utama -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             <!-- KOLOM 1 (Kiri): Kartu Hitam "ABOUT ME" + Bulan -->
             <div class="lg:col-span-4">
                 <div
                     data-nav-bg="dark"
-                    class="about-card relative h-full min-h-[360px] lg:min-h-[620px] rounded-2xl bg-[#050507] overflow-hidden p-8 flex flex-col justify-between shadow-sm"
+                    class="about-card relative h-full min-h-[420px] lg:min-h-155 rounded-2xl bg-[#050507] overflow-hidden p-8 flex flex-col justify-between shadow-sm"
                 >
                     <!-- Teks Atas -->
                     <div class="relative z-10">
-                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white uppercase leading-[-4%] mb-3">
+                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.04em] text-white uppercase leading-none mb-3">
                             ABOUT ME
                         </h2>
-                        <p class="text-sm text-slate-300 leading-relaxed max-w-[260px]">
+                        <p class="text-sm text-slate-300 leading-relaxed max-w-65">
                             I'm a Software Engineer who enjoys turning ideas
                             into meaningful digital experiences.
                         </p>
                     </div>
 
-                    <!-- Gambar Bulan di Bagian Bawah Kiri -->
-                    <img
-                        src={moonBgUrl}
-                        alt="Moon surface"
-                        class="absolute -bottom-12 -left-12 w-72 h-72 sm:w-80 sm:h-80 object-cover rounded-full opacity-90 pointer-events-none select-none"
+                    <Image
+                        src={aboutBg}
+                        alt="Minimalist dark moon horizon"
+                        widths={[400, 640, 960]}
+                        sizes="(max-width: 1024px) 90vw, 33vw"
+                        quality={75}
+                        loading="lazy"
+                        decoding="async"
+                        class="absolute inset-x-0 bottom-0 w-full h-3/4 object-cover object-bottom z-0 pointer-events-none select-none opacity-90"
                     />
-                    <!-- Vignette halus agar menyatu dengan latar hitam -->
-                    <div class="absolute inset-0 bg-gradient-to-t from-transparent via-transparent to-[#050507]/80 pointer-events-none"></div>
+
+                    <div
+                        aria-hidden="true"
+                        class="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#050507] via-[#050507]/55 to-transparent"
+                    ></div>
                 </div>
             </div>
 
@@ -41,7 +50,7 @@ import { experiences, hobbies, moonBgUrl } from "../../constants/about";
                     <h3 class="text-sm font-bold tracking-wider uppercase text-primary mb-3">
                         WHO AM I
                     </h3>
-                    <p class="text-md text-secondary leading-relaxed">
+                    <p class="text-sm lg:text-md text-secondary leading-relaxed">
                         I am interested in how technology, design, and
                         development processes converge to create functional and
                         meaningful digital products. I am experienced in
@@ -50,7 +59,7 @@ import { experiences, hobbies, moonBgUrl } from "../../constants/about";
                         applications as a Full-Stack Developer.
                     </p>
                     <br />
-                    <p class="text-md text-secondary leading-relaxed">
+                    <p class="text-sm lg:text-md text-secondary leading-relaxed">
                         On the design front, i enjoy translating user and
                         business needs into intuitive interfaces using ui/ux
                         principles. I have a keen interest in systems analysis &
