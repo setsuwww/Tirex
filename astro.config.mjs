@@ -11,7 +11,7 @@ export default defineConfig({
   devToolbar: {
     enabled: false
   },
-  site: 'https://vercel.app',
+  site: 'https://tirexxx.vercel.app',
   trailingSlash: 'never',
   integrations: [
     sitemap(),
