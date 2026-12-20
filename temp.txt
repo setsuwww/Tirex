@@ -1,0 +1,103 @@
+<!-- Filter Bar + Tombol Kontrol Queue -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+            <div
+                id="skill-filters"
+                class="concentric-parent [--inner-r:8px] [--pad:6px] inline-flex flex-wrap items-center gap-1 bg-surface border border-snow-300"
+            >
+                {categories.map((cat, idx) => (
+                    <button
+                        type="button"
+                        data-category={cat}
+                        class:list={[
+                            "concentric-child filter-btn px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer border focus:outline-none",
+                            idx === 0
+                                ? "bg-white text-azure-500 shadow-2xs border-snow-300"
+                                : "text-secondary hover:text-primary border-transparent",
+                        ]}
+                    >
+                        {cat}
+                    </button>
+                ))}
+            </div>
+
+            <!-- Kontrol Geser Antrean (Kanan -> Kiri) -->
+            <div class="flex items-center gap-2">
+                <button
+                    id="skill-next-btn"
+                    type="button"
+                    title="Next Skill (Right to Left)"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface hover:bg-surface-hover border border-subtle text-xs font-medium text-primary transition-colors cursor-pointer"
+                >
+                    <span>Next</span>
+                    <svg
+                        class="w-3.5 h-3.5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 19l-7-7 7-7"
+                        />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Layout Utama: Showroom Hitam (Kiri) + Grid Queue 2 Baris (Kanan) -->
+        <div class="flex flex-col lg:flex-row items-start gap-6">
+            <!-- SHOWROOM HITAM (Onquery Stage) -->
+            <div
+                id="skill-showroom"
+                data-nav-bg="dark"
+                class="group relative w-full sm:w-64 lg:w-[340px] h-[340px] shrink-0 rounded-3xl bg-[#050507] flex flex-col items-center justify-center p-8 shadow-md overflow-hidden select-none"
+            >
+                <!-- Glow Azure Halus di Belakang Logo (radial-gradient lebih ringan dari blur-2xl di HP) -->
+                <div
+                    aria-hidden="true"
+                    class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,127,255,0.16)_0%,transparent_62%)] pointer-events-none transition-opacity duration-300 group-hover:opacity-100 opacity-75"
+                ></div>
+
+                <!-- Wrapper Konten Showroom untuk Transisi GPU -->
+                <div
+                    id="showroom-stage"
+                    class="relative z-10 flex flex-col items-center justify-center will-change-transform"
+                >
+                    <img
+                        id="showroom-icon"
+                        src={skillsData[0].icon}
+                        alt={skillsData[0].name}
+                        decoding="async"
+                        class="w-32 h-32 object-contain drop-shadow-lg"
+                    />
+
+                    <!-- Badge Nama & Kategori di Bawah Showroom -->
+                    <div class="mt-5 text-center">
+                        <p
+                            id="showroom-name"
+                            class="text-sm font-semibold text-white tracking-wide"
+                        >
+                            {skillsData[0].name}
+                        </p>
+                        <span
+                            id="showroom-category"
+                            class="inline-block mt-1 text-[11px] font-medium text-azure-400"
+                        >
+                            {skillsData[0].category}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANTREAN ICON (Datang dari Kanan ke Kiri dengan Pola Serpentine 2 Baris) -->
+            <div class="w-full overflow-x-auto pb-4 no-scrollbar">
+                <div
+                    id="skills-queue-grid"
+                    class="grid grid-rows-2 grid-flow-col auto-cols-[118px] sm:auto-cols-[126px] gap-4"
+                >
+                    <!-- Di-render 1x per kategori lewat script -->
+                </div>
+            </div>
+        </div>

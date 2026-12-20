@@ -1,0 +1,45 @@
+---
+interface Props {
+    title: string;
+    subtitle?: string;
+    class?: string;
+    titleClass?: string;
+}
+
+const { title, subtitle, class: className = "", titleClass = "" } = Astro.props;
+---
+
+<div
+    class:list={[
+        "mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3",
+        className,
+    ]}
+>
+    <div>
+        <h2
+            class:list={[
+                "pb-2 -mb-2 leading-tight text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight bg-clip-text text-transparent transition-colors duration-300",
+                "bg-linear-to-r from-primary to-charcoal-300",
+                "in-data-[nav-bg=dark]:from-snow-pure in-data-[nav-bg=dark]:to-charcoal-300",
+                "in-data-[surface=dark]:from-snow-pure in-data-[surface=dark]:to-charcoal-300",
+                titleClass,
+            ]}
+        >
+            {title}
+        </h2>
+        {subtitle && (
+            <p
+                class:list={[
+                    "max-w-xs lg:max-w-xl mt-2 text-sm transition-colors duration-300",
+                    "text-secondary",
+                    "in-data-[nav-bg=dark]:text-charcoal-300",
+                    "in-data-[surface=dark]:text-charcoal-300",
+                ]}
+            >
+                {subtitle}
+            </p>
+        )}
+    </div>
+
+    <slot name="action" />
+</div>
