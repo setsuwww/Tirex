@@ -1,0 +1,211 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import { navLinks } from "../constants/navigation.ts";
+---
+
+<div
+    id="mobile-nav-drawer"
+    data-open="false"
+    data-surface="light"
+    aria-hidden="true"
+    class="fixed inset-0 z-[900] md:hidden"
+    style="pointer-events: none;"
+>
+    <!-- Backdrop Gelap -->
+    <div
+        id="mobile-nav-backdrop"
+        class="drawer-backdrop absolute inset-0 bg-black/50 transition-opacity duration-300"
+        style="opacity: 0; pointer-events: none;"
+    ></div>
+
+    <!-- Panel Slide-In Samping Kanan -->
+    <aside
+        id="mobile-nav-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile Navigation"
+        data-surface="light"
+        class="drawer-panel absolute top-0 right-0 bottom-0 w-[80vw] max-w-xs border-l px-6 pt-24 pb-6 flex flex-col justify-between shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        style="transform: translate3d(100%, 0, 0); pointer-events: none;"
+    >
+        <!-- Daftar Link Navigasi -->
+        <nav class="flex flex-col gap-1.5">
+            {navLinks.map((item, idx) => (
+                <a
+                    href={item.href}
+                    data-mobile-link={item.href}
+                    data-active={idx === 0 ? "true" : "false"}
+                    class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium transition-colors duration-200"
+                >
+                    <span class="flex items-center gap-3">
+                        <span class="w-1.5 h-1.5 rotate-45 bg-current opacity-75" />
+                        <span>{item.name}</span>
+                    </span>
+                    <ArrowUpRight class="w-4 h-4 opacity-45" />
+                </a>
+            ))}
+        </nav>
+
+        <!-- Footer Kecil di Bawah Drawer -->
+        <div class="pt-4 border-t border-slate-200/70 drawer-footer">
+            <p class="text-xs text-slate-400">Katirxml, Bekasi.</p>
+        </div>
+    </aside>
+</div>
+
+<style>
+    /* Tema Adaptif Light & Dark */
+    #mobile-nav-drawer[data-surface="light"] .drawer-panel {
+        background-color: #ffffff;
+        color: #0f172a;
+        border-color: #e2e8f0;
+    }
+    #mobile-nav-drawer[data-surface="light"]
+        .mobile-nav-link[data-active="false"] {
+        color: #475569;
+    }
+    #mobile-nav-drawer[data-surface="light"]
+        .mobile-nav-link[data-active="false"]:hover {
+        background-color: #f1f5f9;
+        color: #0f172a;
+    }
+
+    #mobile-nav-drawer[data-surface="dark"] .drawer-panel {
+        background-color: #14161a;
+        color: #f8fafc;
+        border-color: rgba(255, 255, 255, 0.12);
+    }
+    #mobile-nav-drawer[data-surface="dark"] .drawer-footer {
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+    #mobile-nav-drawer[data-surface="dark"]
+        .mobile-nav-link[data-active="false"] {
+        color: #cbd5e1;
+    }
+    #mobile-nav-drawer[data-surface="dark"]
+        .mobile-nav-link[data-active="false"]:hover {
+        background-color: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+    }
+
+    /* State Link Aktif */
+    .mobile-nav-link[data-active="true"] {
+        background-color: rgba(0, 127, 255, 0.12);
+        color: #007fff;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .drawer-backdrop,
+        .drawer-panel {
+            transition: none !important;
+        }
+    }
+</style>
+
+<script>
+    function setMobileDrawer(open: boolean) {
+        const drawer = document.getElementById("mobile-nav-drawer");
+        const backdrop = document.getElementById("mobile-nav-backdrop");
+        const panel = document.getElementById("mobile-nav-panel");
+        const floatingNav = document.getElementById("floating-navbar");
+        const menuBtn = document.getElementById("mobile-menu-btn");
+
+        if (!drawer || !backdrop || !panel) return;
+
+        drawer.setAttribute("data-open", open ? "true" : "false");
+        drawer.setAttribute("aria-hidden", open ? "false" : "true");
+
+        if (menuBtn && menuBtn.getAttribute("aria-expanded") !== String(open)) {
+            menuBtn.setAttribute("aria-expanded", String(open));
+        }
+
+        if (open) {
+            if (floatingNav) {
+                const surface =
+                    floatingNav.getAttribute("data-surface") || "light";
+                drawer.setAttribute("data-surface", surface);
+                panel.setAttribute("data-surface", surface);
+            }
+
+            const activeDesktopLink = document.querySelector<HTMLAnchorElement>(
+                '.nav-link[data-active="true"]',
+            );
+            const activeHref = activeDesktopLink?.getAttribute("href");
+            if (activeHref) {
+                drawer
+                    .querySelectorAll<HTMLAnchorElement>(".mobile-nav-link")
+                    .forEach((link) => {
+                        link.setAttribute(
+                            "data-active",
+                            link.getAttribute("href") === activeHref
+                                ? "true"
+                                : "false",
+                        );
+                    });
+            }
+
+            drawer.style.pointerEvents = "auto";
+            backdrop.style.opacity = "1";
+            backdrop.style.pointerEvents = "auto";
+            panel.style.transform = "translate3d(0, 0, 0)";
+            panel.style.pointerEvents = "auto";
+            document.body.style.overflow = "hidden";
+        } else {
+            drawer.style.pointerEvents = "none";
+            backdrop.style.opacity = "0";
+            backdrop.style.pointerEvents = "none";
+            panel.style.transform = "translate3d(100%, 0, 0)";
+            panel.style.pointerEvents = "none";
+            document.body.style.overflow = "";
+        }
+    }
+
+    if (!(window as any).__mobileNavBound) {
+        (window as any).__mobileNavBound = true;
+
+        window.addEventListener("mobile-menu:change", (e: Event) => {
+            const customEvent = e as CustomEvent<{ open: boolean }>;
+            setMobileDrawer(Boolean(customEvent.detail?.open));
+        });
+
+        document.addEventListener("click", (e) => {
+            const target = e.target as HTMLElement | null;
+            if (!target) return;
+
+            if (target.closest("#mobile-nav-backdrop")) {
+                setMobileDrawer(false);
+                return;
+            }
+
+            const navLink =
+                target.closest<HTMLAnchorElement>(".mobile-nav-link");
+            if (navLink) {
+                document
+                    .querySelectorAll<HTMLAnchorElement>(".mobile-nav-link")
+                    .forEach((l) =>
+                        l.setAttribute(
+                            "data-active",
+                            l === navLink ? "true" : "false",
+                        ),
+                    );
+                setMobileDrawer(false);
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") setMobileDrawer(false);
+        });
+
+        window.addEventListener(
+            "resize",
+            () => {
+                if (window.innerWidth >= 768) setMobileDrawer(false);
+            },
+            { passive: true },
+        );
+
+        document.addEventListener("astro:after-swap", () => {
+            setMobileDrawer(false);
+        });
+    }
+</script>

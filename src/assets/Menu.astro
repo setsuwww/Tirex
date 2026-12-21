@@ -142,7 +142,25 @@
             });
         };
 
-        // Event Listeners
+        // Sinkronisasi ikon jika drawer ditutup dari luar (klik backdrop / link / Esc)
+        const syncIconFromAria = () => {
+            const expanded = btn.getAttribute("aria-expanded") === "true";
+            if (expanded !== isOpen) {
+                isOpen = expanded;
+                if (isOpen) {
+                    toActive();
+                } else {
+                    isHovered ? toHover() : toDefault();
+                }
+            }
+        };
+
+        const ariaObserver = new MutationObserver(syncIconFromAria);
+        ariaObserver.observe(btn, {
+            attributes: true,
+            attributeFilter: ["aria-expanded"],
+        });
+
         btn.addEventListener("mouseenter", () => {
             isHovered = true;
             if (!isOpen) toHover();
@@ -162,6 +180,12 @@
             } else {
                 isHovered ? toHover() : toDefault();
             }
+
+            window.dispatchEvent(
+                new CustomEvent("mobile-menu:change", {
+                    detail: { open: isOpen },
+                }),
+            );
         });
     }
 

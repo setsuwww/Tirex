@@ -1,14 +1,15 @@
 ---
 import Menu from "../assets/Menu.astro";
 import { navLinks } from "../constants/navigation.ts";
+import MobileNavbar from "./MobileNavbar.astro";
 import Katirxml from "./ui/katirxml.astro";
 ---
 
-<header class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none">
+<header class="fixed top-4 left-0 right-0 z-1000 px-4 sm:px-6 pointer-events-none">
     <nav
         id="floating-navbar"
         data-surface="light"
-        class="group pointer-events-auto max-w-9xl mx-auto h-16 px-6 flex items-center justify-between transition-all duration-300 backdrop-blur-md border rounded-full
+        class="group pointer-events-auto max-w-9xl mx-auto h-16 px-6 flex items-center justify-between transition-all duration-300 backdrop-blur-sm border rounded-full
            data-[surface=light]:bg-white/75 data-[surface=light]:border-slate-200/80
            data-[surface=dark]:bg-zinc-900/65 data-[surface=dark]:border-white/15 data-[surface=dark]:shadow-lg"
     >
@@ -51,16 +52,11 @@ import Katirxml from "./ui/katirxml.astro";
             ))}
         </ul>
 
-        <!-- Mobile Menu Button -->
-        <button
-            aria-label="Toggle Menu"
-            class="md:hidden p-2 rounded-full transition-colors
-             in-data-[surface=light]:text-slate-800 in-data-[surface=dark]:text-slate-200"
-        >
-            <Menu />
-        </button>
+        <Menu />
     </nav>
 </header>
+
+<MobileNavbar />
 
 <script>
     import gsap from "gsap";
