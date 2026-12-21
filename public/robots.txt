@@ -1,4 +1,7 @@
-User-agent: *
+Sitemap: https://tirexxx.vercel.app
+
+User-agent: Twitterbot
 Allow: /
 
-Sitemap: https://domainkamu.com
+User-agent: *
+Allow: /

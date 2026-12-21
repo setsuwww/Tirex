@@ -8,7 +8,7 @@ export const navLinks: navItem[] = [
     { name: "About", href: "#about" },
     { name: "Skills", href: "#skills" },
     { name: "Services", href: "#services" },
-    { name: "Certificates", href: "#certificates" },
     { name: "Projects", href: "#projects" },
+    { name: "Certificates", href: "#certificates" },
     { name: "Contacts", href: "#contacts" },
 ];
