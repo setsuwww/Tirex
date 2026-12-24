@@ -1,44 +1,93 @@
-# Astro Starter Kit: Minimal
+# Tirex
 
-```sh
-npm create astro@latest -- --template minimal
+A personal portfolio website built to showcase my development journey, technical skills, selected projects, and creative work.
+
+**Live Website:** https://tirexxx.vercel.app/
+
+## Overview
+
+Tirex is a space-inspired personal portfolio designed to present my work and experience as a developer through an interactive digital experience.
+
+The website brings together my background, technical capabilities, services, featured projects, certificates, and contact information in one place.
+
+## Features
+
+- **Personal Introduction** — A dedicated introduction and overview.
+- **About Me** — Background, experience, and personal interests.
+- **Skills Showcase** — Technical skills and development capabilities.
+- **Services** — Overview of development and design services.
+- **Project Collection** — Selected projects with descriptions and technology stacks.
+- **Certificates** — Certifications and learning achievements.
+- **Contact Section** — Contact information and collaboration inquiries.
+- **Interactive Experience** — Motion and scrolling effects for a more engaging interface.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Astro | Web framework |
+| TypeScript | Application scripting |
+| Tailwind CSS | Styling |
+| GSAP | Animation |
+| Lenis | Smooth scrolling |
+| Lucide | Icons |
+
+## Getting Started
+
+### Requirements
+
+- Node.js `>=22.23.4`
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/setsuwww/Tirex.git
+cd Tirex
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+### Development
 
-## 🚀 Project Structure
+```bash
+npm run dev
+```
 
-Inside of your Astro project, you'll see the following folders and files:
+The development server runs at `http://localhost:4321`.
+
+### Production Build
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+## Project Structure
 
 ```text
-/
+Tirex/
 ├── public/
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+├── .vscode/
+├── astro.config.mjs
+├── package.json
+├── package-lock.json
+└── README.md
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Deployment
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+The portfolio is deployed using Vercel.
 
-Any static assets, like images, can be placed in the `public/` directory.
+Visit the live website:
 
-## 🧞 Commands
+https://tirexxx.vercel.app/
 
-All commands are run from the root of the project, from a terminal:
+## License
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-# Tirex
+No license has currently been specified for this project.
